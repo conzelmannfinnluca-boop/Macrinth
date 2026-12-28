@@ -10,9 +10,9 @@ experimentellen Vulkan-Legacy-Kompatibilitätsbibliothek.
 
 | Version | Schwerpunkt | Status |
 | --- | --- | --- |
-| 0.1 Blue | Basis-Fork, automatische Vulkan-Legacy-Unterstützung, blaue Oberfläche | BuildKit |
-| 0.2 Blue | Vulkan-Schalter, lokaler Ein-Klick-Bauassistent, Intel-Build-Workflow | BuildKit |
-| 0.3 Navy | Navy-Design, beschriftete Navigation, Suche und Vulkan-Karte | BuildKit |
+| 0.1.0 Cobalt | Basis-Fork, automatische Vulkan-Legacy-Unterstützung, blaue Oberfläche | BuildKit |
+| 0.2.0 Sapphire | Vulkan-Schalter, lokaler Ein-Klick-Bauassistent, Intel-Build-Workflow | BuildKit |
+| 0.3.0 Navy | Navy-Design, beschriftete Navigation, Suche und Vulkan-Karte | BuildKit |
 
 **Noch keine native, getestete Macrinth.app veröffentlicht.** Die archivierten
 ZIP-Dateien enthalten gepinnte Quellcode-Patches und Build-Skripte, keine
@@ -32,8 +32,7 @@ Benutzer-Programme-Ordner bereitstellt. Internet und mindestens 30 GB
 freier Speicher erforderlich. Kein Homebrew nötig; Apple Command Line Tools
 werden bei Bedarf durch Apple installiert. Bestehende Launcher bleiben unverändert.
 
-Der manuelle GitHub-Actions-Workflow ist vorbereitet. Private macOS-Runner
-nur nutzen, wenn ein sicherer Kostenrahmen von 0 € verifiziert ist.
+Die [Intel-macOS-Builds](https://github.com/conzelmannfinnluca-boop/Macrinth/actions/workflows/intel-macos-release-builds.yml) laufen auf kostenlosen Standard-Runnern des öffentlichen Repositorys. Der Workflow wird manuell gestartet. Erfolgreich geprüfte Entwicklerbuilds werden unter [Releases](https://github.com/conzelmannfinnluca-boop/Macrinth/releases) bereitgestellt.
 
 ## Quellen und Lizenz
 
