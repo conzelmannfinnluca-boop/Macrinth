@@ -48,14 +48,14 @@ jobs:
           mkdir -p "$RUNNER_TEMP/macrinth-artifacts"
           APP="$RUNNER_TEMP/macrinth-source/target/x86_64-apple-darwin/release-with-thin-lto/bundle/macos/Macrinth.app"
           test -d "$APP"
-          ditto -c -k --sequesterRsrc --keepParent "$APP" "$RUNNER_TEMP/macrinth-artifacts/Macrinth-0.1-Blue-Intel.app.zip"
-          cp COPYING-Modrinth.md COPYING-Upstream.md README-DE.txt TESTS.txt "$RUNNER_TEMP/macrinth-artifacts/"
+          ditto -c -k --sequesterRsrc --keepParent "$APP" "$RUNNER_TEMP/macrinth-artifacts/Macrinth-0.2-Blue-Intel.app.zip"
+          cp LICENSE COPYING-Modrinth.md COPYING-Upstream.md README-DE.txt TESTS.txt macrinth-0.2.patch "$RUNNER_TEMP/macrinth-artifacts/"
           cp payload/LICENSE-MoltenVK.txt "$RUNNER_TEMP/macrinth-artifacts/"
-          (cd "$RUNNER_TEMP/macrinth-artifacts" && shasum -a 256 Macrinth-0.1-Blue-Intel.app.zip > SHA256.txt)
+          (cd "$RUNNER_TEMP/macrinth-artifacts" && shasum -a 256 Macrinth-0.2-Blue-Intel.app.zip > SHA256.txt)
       - name: Upload private test build
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: Macrinth-0.1-Blue-Intel
+          name: Macrinth-0.2-Blue-Intel
           path: ${{ runner.temp }}/macrinth-artifacts
           retention-days: 7
           if-no-files-found: error

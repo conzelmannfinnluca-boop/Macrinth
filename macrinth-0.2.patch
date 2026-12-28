@@ -248,6 +248,385 @@ index ecf2ad5..b9eb9de 100644
  			>
  				{{ formatNumber(activeJobs.length) }}
  			</span>
+diff --git a/apps/app-frontend/src/features/instances/settings-modal/java-settings.vue b/apps/app-frontend/src/features/instances/settings-modal/java-settings.vue
+index e682fd9..0e45a82 100644
+--- a/apps/app-frontend/src/features/instances/settings-modal/java-settings.vue
++++ b/apps/app-frontend/src/features/instances/settings-modal/java-settings.vue
+@@ -7,6 +7,7 @@ import { instanceRecommendedJavaQueryOptions } from '@/features/instances/querie
+ import JavaSelector from '@/features/java/java-selector/index.vue'
+ import MemorySlider from '@/features/java/memory-slider.vue'
+ import { javaVersionsQueryOptions } from '@/features/java/queries'
++import VulkanLegacySettings from '@/features/java/vulkan-legacy-settings.vue'
+ import { appSettingsQueryOptions, parseEnvVars, serializeEnvVars } from '@/helpers/settings.ts'
+ 
+ import { injectInstanceSettings } from './instance-settings-context'
+@@ -186,6 +187,18 @@ const messages = defineMessages({
+ 				</div>
+ 			</section>
+ 
++			<VulkanLegacySettings
++				id="instance-vulkan-legacy"
++				:model-value="javaArgs.model"
++				:version="instance.game_version"
++				@update:model-value="
++					(value) => {
++						javaArgs.model = value
++						javaArgs.onBlur()
++					}
++				"
++			/>
++
+ 			<section class="flex flex-col">
+ 				<h2 class="m-0 text-lg font-semibold text-contrast">
+ 					{{ formatMessage(messages.javaEnvironmentVariables) }}
+diff --git a/apps/app-frontend/src/features/java/vulkan-legacy-settings.vue b/apps/app-frontend/src/features/java/vulkan-legacy-settings.vue
+new file mode 100644
+index 0000000..1c56d21
+--- /dev/null
++++ b/apps/app-frontend/src/features/java/vulkan-legacy-settings.vue
+@@ -0,0 +1,98 @@
++<script setup lang="ts">
++import { defineMessages, Toggle, useVIntl } from '@modrinth/ui'
++import { arch, platform } from '@tauri-apps/plugin-os'
++import { computed } from 'vue'
++
++import {
++	hasLegacyLibraryOverride,
++	legacyAutomatic,
++	setLegacyAutomatic,
++	supportedLegacyRelease,
++} from './vulkan-legacy'
++
++const props = defineProps<{
++	modelValue: string
++	version?: string
++	id: string
++}>()
++const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
++const { formatMessage } = useVIntl()
++const onIntelMac = platform() === 'macos' && arch() === 'x86_64'
++const versionEligible = computed(() => !props.version || supportedLegacyRelease(props.version))
++const custom = computed(() => hasLegacyLibraryOverride(props.modelValue))
++const automatic = computed(() => legacyAutomatic(props.modelValue))
++
++const messages = defineMessages({
++	title: {
++		id: 'macrinth.vulkan-legacy.title',
++		defaultMessage: 'Vulkan Legacy',
++	},
++	description: {
++		id: 'macrinth.vulkan-legacy.description',
++		defaultMessage:
++			'Automatically use the experimental Vulkan compatibility library for Minecraft 26.2–26.4 on supported Intel Haswell graphics. Nothing is installed into macOS itself.',
++	},
++	automatic: {
++		id: 'macrinth.vulkan-legacy.automatic',
++		defaultMessage: 'Automatic (hardware checked at launch)',
++	},
++	disabled: {
++		id: 'macrinth.vulkan-legacy.disabled',
++		defaultMessage: 'Disabled for these Java settings.',
++	},
++	custom: {
++		id: 'macrinth.vulkan-legacy.custom',
++		defaultMessage: 'Your custom Vulkan library argument takes priority.',
++	},
++	incompatible: {
++		id: 'macrinth.vulkan-legacy.incompatible',
++		defaultMessage:
++			'This Minecraft version is outside the tested release family. The standard renderer is unchanged.',
++	},
++	label: {
++		id: 'macrinth.vulkan-legacy.toggle',
++		defaultMessage: 'Automatically enable Vulkan Legacy',
++	},
++	note: {
++		id: 'macrinth.vulkan-legacy.note',
++		defaultMessage:
++			'Experimental: if a modpack fails, turn this off and test again. This is not a GPU driver or an FPS guarantee.',
++	},
++})
++const status = computed(() =>
++	formatMessage(
++		!versionEligible.value
++			? messages.incompatible
++			: custom.value
++				? messages.custom
++				: automatic.value
++					? messages.automatic
++					: messages.disabled,
++	),
++)
++</script>
++
++<template>
++	<section
++		v-if="onIntelMac"
++		class="flex flex-col gap-2 rounded-xl border border-surface-5 bg-surface-3 p-4"
++	>
++		<div class="flex items-start justify-between gap-4">
++			<div class="flex flex-col gap-1">
++				<h2 class="m-0 text-lg font-semibold text-contrast">
++					{{ formatMessage(messages.title) }}
++				</h2>
++				<p class="m-0 text-secondary">{{ formatMessage(messages.description) }}</p>
++			</div>
++			<Toggle
++				:id="id"
++				:model-value="automatic"
++				:aria-label="formatMessage(messages.label)"
++				:disabled="!versionEligible || custom"
++				@update:model-value="emit('update:modelValue', setLegacyAutomatic(modelValue, $event))"
++			/>
++		</div>
++		<p class="m-0 text-brand font-medium" aria-live="polite">{{ status }}</p>
++		<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.note) }}</p>
++	</section>
++</template>
+diff --git a/apps/app-frontend/src/features/java/vulkan-legacy.test.mjs b/apps/app-frontend/src/features/java/vulkan-legacy.test.mjs
+new file mode 100644
+index 0000000..0e89843
+--- /dev/null
++++ b/apps/app-frontend/src/features/java/vulkan-legacy.test.mjs
+@@ -0,0 +1,24 @@
++import test from 'node:test'
++import assert from 'node:assert/strict'
++import { supportedLegacyRelease, legacyAutomatic, hasLegacyLibraryOverride, setLegacyAutomatic, LEGACY_OPT_OUT } from './vulkan-legacy.ts'
++
++test('same release family as Rust launcher', () => {
++  for (const v of ['26.2','26.3','26.4','26.4.1','26.4.4294967295']) assert.equal(supportedLegacyRelease(v), true, v)
++  for (const v of ['1.21.1','26.1','26.5','27.0','26.04','26.4-pre1','26.4.4294967296','26.4.1.1','26.4.','']) assert.equal(supportedLegacyRelease(v), false, v)
++})
++test('toggle preserves unrelated Java options', () => {
++  const args = '-Xmx4G -XX:+UseG1GC -Dtest=value'
++  const off = setLegacyAutomatic(args, false)
++  assert.equal(off, args + ' ' + LEGACY_OPT_OUT)
++  assert.equal(legacyAutomatic(off),false)
++  assert.equal(setLegacyAutomatic(off,false),off)
++  assert.equal(setLegacyAutomatic(off,true),args)
++})
++test('custom library takes priority, opt out case insensitive', () => {
++  const custom = '-Dorg.lwjgl.vulkan.libname=/custom/lib.dylib'
++  assert.equal(hasLegacyLibraryOverride(custom),true)
++  assert.equal(hasLegacyLibraryOverride('-Dorg.lwjgl.vulkan.libname'),true)
++  assert.equal(hasLegacyLibraryOverride('-Dexample=1'),false)
++  assert.equal(legacyAutomatic('-DMACRINTH.VULKANLEGACY=FALSE'),false)
++  assert.equal(setLegacyAutomatic(custom+' '+LEGACY_OPT_OUT,true),custom)
++})
+diff --git a/apps/app-frontend/src/features/java/vulkan-legacy.ts b/apps/app-frontend/src/features/java/vulkan-legacy.ts
+new file mode 100644
+index 0000000..b3fe631
+--- /dev/null
++++ b/apps/app-frontend/src/features/java/vulkan-legacy.ts
+@@ -0,0 +1,37 @@
++// Keep the UI policy aligned with launcher/macrinth_vulkan_legacy.rs.
++// The actual renderer/Java/hardware checks are performed at launch time.
++export const LEGACY_OPT_OUT = '-Dmacrinth.vulkanLegacy=false'
++const LIBRARY_OVERRIDE = '-Dorg.lwjgl.vulkan.libname'
++
++function tokens(args: string): string[] {
++	return args.trim().split(/\s+/).filter(Boolean)
++}
++
++export function supportedLegacyRelease(version: string): boolean {
++	const parts = version.split('.')
++	if (parts.length !== 2 && parts.length !== 3) return false
++	if (!parts.every((part) => /^(0|[1-9][0-9]*)$/.test(part))) return false
++	return (
++		parts[0] === '26' &&
++		['2', '3', '4'].includes(parts[1]!) &&
++		(parts.length === 2 || Number(parts[2]) <= 4294967295)
++	)
++}
++
++export function legacyAutomatic(args: string): boolean {
++	return !tokens(args).some((arg) => arg.toLowerCase() === LEGACY_OPT_OUT.toLowerCase())
++}
++
++export function hasLegacyLibraryOverride(args: string): boolean {
++	return tokens(args).some(
++		(arg) => arg === LIBRARY_OVERRIDE || arg.startsWith(LIBRARY_OVERRIDE + '='),
++	)
++}
++
++export function setLegacyAutomatic(args: string, enabled: boolean): string {
++	// Preserve every unrelated argument. The surrounding launcher settings already
++	// represent whitespace-separated Java arguments.
++	const retained = tokens(args).filter((arg) => arg.toLowerCase() !== LEGACY_OPT_OUT.toLowerCase())
++	if (!enabled) retained.push(LEGACY_OPT_OUT)
++	return retained.join(' ')
++}
+diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
+index 56a83b1..3ae5e79 100644
+--- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
++++ b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
+@@ -7,7 +7,6 @@ import {
+ 	HeartHandshakeIcon,
+ 	LanguagesIcon,
+ 	LightBulbIcon,
+-	ModrinthIcon,
+ 	PaintbrushIcon,
+ 	RefreshCwIcon,
+ 	Settings2Icon,
+@@ -320,8 +319,8 @@ const messages = defineMessages({
+ 		defaultMessage: 'Downloading v{version}',
+ 	},
+ 	appVersion: {
+-		id: 'app.settings.app-version',
+-		defaultMessage: 'Modrinth App {version}',
++		id: 'macrinth.app-version',
++		defaultMessage: 'Macrinth {version}',
+ 	},
+ 	macos: {
+ 		id: 'app.settings.operating-system.macos',
+@@ -361,7 +360,15 @@ const messages = defineMessages({
+ 						}"
+ 						@click="devModeCount"
+ 					>
+-						<ModrinthIcon aria-hidden="true" class="w-6 h-6" />
++						<svg aria-hidden="true" class="w-6 h-6" viewBox="0 0 36 36" fill="none">
++							<path
++								d="M5 29V8L18 21L31 8V29"
++								stroke="currentColor"
++								stroke-width="5"
++								stroke-linecap="round"
++								stroke-linejoin="round"
++							/>
++						</svg>
+ 					</button>
+ 					<div v-if="appInfo" class="max-w-[200px]">
+ 						<p class="m-0">
+diff --git a/apps/app-frontend/src/features/settings/instance-defaults/java-and-memory-settings/index.vue b/apps/app-frontend/src/features/settings/instance-defaults/java-and-memory-settings/index.vue
+index 4d6f778..ad341c9 100644
+--- a/apps/app-frontend/src/features/settings/instance-defaults/java-and-memory-settings/index.vue
++++ b/apps/app-frontend/src/features/settings/instance-defaults/java-and-memory-settings/index.vue
+@@ -3,6 +3,7 @@ import { SpinnerIcon } from '@modrinth/assets'
+ import { Button, commonMessages, defineMessages, Input, useVIntl } from '@modrinth/ui'
+ 
+ import MemorySlider from '@/features/java/memory-slider.vue'
++import VulkanLegacySettings from '@/features/java/vulkan-legacy-settings.vue'
+ import { parseEnvVars, serializeEnvVars } from '@/helpers/settings'
+ 
+ import { useDefaultInstanceSettings } from '../use-default-instance-settings'
+@@ -102,6 +103,7 @@ const messages = defineMessages({
+ 						{{ formatMessage(messages.javaArgumentsDescription) }}
+ 					</p>
+ 				</div>
++				<VulkanLegacySettings id="default-vulkan-legacy" v-model="settings.launchArgs" />
+ 				<div class="flex flex-col gap-2.5">
+ 					<h2 class="m-0 text-lg font-semibold text-contrast">
+ 						{{ formatMessage(messages.environmentVariablesTitle) }}
+diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
+index 917a298..9eeeb9e 100644
+--- a/apps/app-frontend/src/locales/de-CH/index.json
++++ b/apps/app-frontend/src/locales/de-CH/index.json
+@@ -4837,5 +4837,32 @@
+   },
+   "settings.sidebar.label.display": {
+     "message": "Anzeige"
++  },
++  "macrinth.vulkan-legacy.title": {
++    "message": "Vulkan Legacy"
++  },
++  "macrinth.vulkan-legacy.description": {
++    "message": "Experimentelle Vulkan-Kompatibilitätsbibliothek für Minecraft 26.2–26.4 auf unterstützter Intel-Haswell-Grafik automatisch verwenden. macOS selbst wird nicht verändert."
++  },
++  "macrinth.vulkan-legacy.automatic": {
++    "message": "Automatisch (Hardware wird beim Start geprüft)"
++  },
++  "macrinth.vulkan-legacy.disabled": {
++    "message": "Für diese Java-Einstellungen deaktiviert."
++  },
++  "macrinth.vulkan-legacy.custom": {
++    "message": "Dein eigenes Vulkan-Bibliotheksargument hat Vorrang."
++  },
++  "macrinth.vulkan-legacy.incompatible": {
++    "message": "Diese Minecraft-Version gehört nicht zur unterstützten Versionsreihe. Der Standard-Renderer bleibt unverändert."
++  },
++  "macrinth.vulkan-legacy.toggle": {
++    "message": "Vulkan Legacy automatisch aktivieren"
++  },
++  "macrinth.vulkan-legacy.note": {
++    "message": "Experimentell: Wenn ein Modpack nicht läuft, deaktiviere die Funktion und teste erneut. Dies ist kein Grafiktreiber und keine FPS-Garantie."
++  },
++  "macrinth.app-version": {
++    "message": "Macrinth {version}"
+   }
+ }
+diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
+index 9a028cf..e26794f 100644
+--- a/apps/app-frontend/src/locales/de-DE/index.json
++++ b/apps/app-frontend/src/locales/de-DE/index.json
+@@ -4837,5 +4837,32 @@
+   },
+   "settings.sidebar.label.display": {
+     "message": "Anzeige"
++  },
++  "macrinth.vulkan-legacy.title": {
++    "message": "Vulkan Legacy"
++  },
++  "macrinth.vulkan-legacy.description": {
++    "message": "Experimentelle Vulkan-Kompatibilitätsbibliothek für Minecraft 26.2–26.4 auf unterstützter Intel-Haswell-Grafik automatisch verwenden. macOS selbst wird nicht verändert."
++  },
++  "macrinth.vulkan-legacy.automatic": {
++    "message": "Automatisch (Hardware wird beim Start geprüft)"
++  },
++  "macrinth.vulkan-legacy.disabled": {
++    "message": "Für diese Java-Einstellungen deaktiviert."
++  },
++  "macrinth.vulkan-legacy.custom": {
++    "message": "Dein eigenes Vulkan-Bibliotheksargument hat Vorrang."
++  },
++  "macrinth.vulkan-legacy.incompatible": {
++    "message": "Diese Minecraft-Version gehört nicht zur unterstützten Versionsreihe. Der Standard-Renderer bleibt unverändert."
++  },
++  "macrinth.vulkan-legacy.toggle": {
++    "message": "Vulkan Legacy automatisch aktivieren"
++  },
++  "macrinth.vulkan-legacy.note": {
++    "message": "Experimentell: Wenn ein Modpack nicht läuft, deaktiviere die Funktion und teste erneut. Dies ist kein Grafiktreiber und keine FPS-Garantie."
++  },
++  "macrinth.app-version": {
++    "message": "Macrinth {version}"
+   }
+ }
+diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
+index d72b8ce..f83a12b 100644
+--- a/apps/app-frontend/src/locales/en-US/index.json
++++ b/apps/app-frontend/src/locales/en-US/index.json
+@@ -4837,5 +4837,32 @@
+   },
+   "settings.sidebar.label.display": {
+     "message": "Display"
++  },
++  "macrinth.vulkan-legacy.title": {
++    "message": "Vulkan Legacy"
++  },
++  "macrinth.vulkan-legacy.description": {
++    "message": "Automatically use the experimental Vulkan compatibility library for Minecraft 26.2–26.4 on supported Intel Haswell graphics. Nothing is installed into macOS itself."
++  },
++  "macrinth.vulkan-legacy.automatic": {
++    "message": "Automatic (hardware checked at launch)"
++  },
++  "macrinth.vulkan-legacy.disabled": {
++    "message": "Disabled for these Java settings."
++  },
++  "macrinth.vulkan-legacy.custom": {
++    "message": "Your custom Vulkan library argument takes priority."
++  },
++  "macrinth.vulkan-legacy.incompatible": {
++    "message": "This Minecraft version is outside the tested release family. The standard renderer is unchanged."
++  },
++  "macrinth.vulkan-legacy.toggle": {
++    "message": "Automatically enable Vulkan Legacy"
++  },
++  "macrinth.vulkan-legacy.note": {
++    "message": "Experimental: if a modpack fails, turn this off and test again. This is not a GPU driver or an FPS guarantee."
++  },
++  "macrinth.app-version": {
++    "message": "Macrinth {version}"
+   }
+ }
 diff --git a/apps/app/Info.plist b/apps/app/Info.plist
 index c9e5001..2b56269 100644
 --- a/apps/app/Info.plist
@@ -296,7 +675,7 @@ index 1a5b0ed..b510055 100644
  
      launch_url
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index 1f1b670..f810147 100644
+index 1f1b670..3b40569 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
 @@ -56,14 +56,14 @@
@@ -308,7 +687,7 @@ index 1f1b670..f810147 100644
 -	"mainBinaryName": "Modrinth App",
 -	"identifier": "ModrinthApp",
 +	"productName": "Macrinth",
-+	"version": "0.1.0",
++	"version": "0.2.0",
 +	"mainBinaryName": "Macrinth",
 +	"identifier": "MacrinthApp",
  	"plugins": {

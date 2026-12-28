@@ -1,91 +1,87 @@
-MACRINTH 0.1 BLUE – INTEL-BUILD-KIT
-====================================
-Ein unabhängiger Modrinth-basierter Minecraft Launcher für macOS.
-Basis: https://github.com/modrinth/code, Tag v0.25.1
+MACRINTH 0.2 BLUE – INTEL-MAC ENTWICKLUNGSBUILD
+==============================================
+Inoffizieller, Modrinth-basierter Minecraft Launcher für Intel macOS.
+Upstream: https://github.com/modrinth/code, Tag v0.25.1
 Fixierter Commit: 40db6f53103793ff08b8b725e09094a7091bba91
-Modrinth-Lizenzen und Urheberhinweise bleiben erhalten. Dies ist ein
-inoffizieller Entwicklungsstand, nicht die offizielle Modrinth App.
+Modrinth-Lizenzen und Urheberhinweise bleiben erhalten. Nicht offiziell
+mit Modrinth, Mojang oder Apple verbunden.
 
-Was bereits implementiert ist
-- App-Name Macrinth, neue Bundle-ID MacrinthApp, Original-App bleibt erhalten.
-- Eigenes App-Symbol, eigener Name und eigenes Shortcut-Protokoll.
-- BLUE: Original-Modrinth-Layout, Navigation, Bibliothek und Einstellungen.
-  Blaue Markenfarben in Dunkel-, Hell-, OLED- und Retro-Modus; blaue
-  Fortschrittsanzeigen, Auswahl, Fokus und Startbildschirm. Grün bleibt
-  für tatsächliche Statusmeldungen (z. B. OK/Online), Rot für Fehler.
-- Automatische Vulkan-Legacy-Integration direkt im Rust-Launch-Code.
-- Nur auf Intel-macOS mit erkanntem Haswell-Accelerator (AppleIntelHD5000Graphics)
-  und Intel-Java, für Minecraft Releases 26.2, 26.3, 26.4 und deren Punktupdates.
-  26.4 wurde bereits mit der Bibliothek auf Finn-Lucas PC spielbar getestet;
-  die Launcher-Automatik selbst wurde dort noch nicht getestet.
-- Kopiert die gepinnte MoltenVK-Legacy-Bibliothek automatisch einmalig in den
-  normalen Launcher-Bibliothekscache. Prüft genau die enthaltenen Bytes.
-  Kein sudo, kein Root-Patch, keine Änderung an macOS, Kexts oder EFI.
-- Fügt ein JVM-Argument zum Laden der Bibliothek und die Minecraft-Spieloption
-  --graphicsBackend vulkan für diesen Start hinzu. Bestehende JVM-Argumente,
-  explizite Vulkan-Bibliotheks- und Backend-Overrides bleiben erhalten.
-  options.txt wird nicht verändert.
-- Pro Instanz deaktivierbar: in Java-Argumenten -Dmacrinth.vulkanLegacy=false.
-  Bei älteren/anderen Versionen oder anderer GPU gibt es keine Auto-Injektion.
-  Keine automatische Software-Renderer-Aktivierung und kein Fake-FPS-Boost.
-- Modpacks und Downloads verbleiben bei der bestehenden Modrinth-Engine.
-  Minecraft-Anmeldung basiert auf unverändertem Microsoft-Login-Code.
-  Ein eigener Datenordner schützt bestehende Modrinth-Profile. Der Modrinth-
-  Account-Login nutzt weiterhin Upstream-Dienste; die lokale Callback-Methode
-  bleibt erhalten, die externe Deep-Link-Fallback-Weiterleitung ist noch nicht
-  getestet. Ein öffentliches Release erfordert separate Prüfung.
+WAS NEU IST
+- Vollständige Modrinth-Frontend-Struktur mit blauen Markenfarben.
+- Vulkan Legacy als eigener Schalter in Java & Speicher: global sowie
+  in den benutzerdefinierten Java-Einstellungen eines Modpacks.
+- Der Schalter zeigt die gewählte Konfiguration; er behauptet nicht,
+  die GPU vor dem eigentlichen Start geprüft zu haben.
+- Automatischer Vulkan-Legacy-Start nur auf Intel-macOS, für erkanntes
+  Haswell-Grafik-Backend und x86_64-Java sowie Minecraft 26.2–26.4
+  (einschließlich Punktversionen). 26.4 wurde mit dem separaten
+  Vulkan-Legacy-Paket auf der HD 4600 tatsächlich getestet.
+- Eigene App- und Datenordnerkennung; bestehender Modrinth Launcher
+  und dessen Konten, Welten und Einstellungen bleiben unverändert.
+- Basisfunktionen (Konten, Modpacks, Downloads, Java, Instanzen) stammen
+  weiterhin aus dem echten Modrinth-Quellcode. Kein nachgebautes Dummy-UI.
+- Renderer- und Java-Argumente werden für den jeweiligen Spielstart
+  angepasst. Eigene Bibliotheks- und Backend-Overrides bleiben erhalten.
+  Kein Root-Patch, keine Systemdatei-, EFI- oder options.txt-Änderung.
+- Ungeprüfte Versionsreihen sowie andere Plattformen bleiben unverändert.
+- Das ist keine neue GPU-Hardware und keine garantierte FPS-Steigerung.
 
-Vulkan Legacy
+LOKAL AUF DEINEM INTEL-MAC BAUEN
+1. Erst den macOS-Umzug abschließen. ZIP entpacken.
+2. Macrinth-Bauen.command öffnen und JA eingeben.
+   Kein Homebrew erforderlich. Apples Command Line Tools werden bei Bedarf
+   über den Apple-Installationsdialog angeboten; danach den Assistenten
+   erneut öffnen.
+3. Der Assistent lädt gepinnte, SHA-256-geprüfte Node-, pnpm-, Rust- und
+   Java-Buildwerkzeuge in einen eigenen Benutzerordner. Es werden mindestens
+   30 GB freier Speicher benötigt, mehrere GB Abhängigkeiten heruntergeladen
+   und ein vollständiger Tauri-Intel-Build gestartet.
+4. Bei einem tatsächlich erfolgreichen Build wird die Mach-O-Architektur
+   geprüft und Macrinth.app (wenn noch nicht vorhanden) in ~/Applications
+   angelegt. Bestehende Apps werden nicht überschrieben. Bei einem Fehler
+   bleibt der Fehler im Build-Protokoll; ein erneuter Start kann die bereits
+   geprüften Downloads verwenden.
+5. Die App ist ein nicht notarisierter Entwicklungsbuild. Prüfe nur diesen
+   selbst gebauten App-Bundle, keine macOS-Schutzfunktionen global abschalten.
+
+ALTERNATIVE: BUILD AUF EINEM MACOS-RECHNER
+Vorbereiten-Quellcode.command und Build-Mac.command einzeln verwenden,
+wenn Apple Command Line Tools oder Xcode sowie Node >=24.15, pnpm 12.11.2,
+Rust 1.95.0, JDK 17 und genügend Speicher vorhanden sind.
+Der bereitgelegte GitHub Actions Workflow ist ausschließlich manuell
+startbar. Private macOS-Runner können Kosten verursachen; erst nach
+Bestätigung von Berechtigung und Budget starten. Keine automatische
+Veröffentlichung, keine versteckten Gebühren.
+
+VULKAN LEGACY
 Quelle: https://github.com/kuymcc/MoltenVK/releases/tag/v1.4.2-rc1-oclp1
 Unveränderte experimentelle Drittanbieter-Dylib, Lizenz Apache 2.0.
 SHA256: a8f31d3a52ce1225a543caa72758ba0d938aee6a3cf675dc0b659fd379b34336
 Quellcode: https://github.com/kuymcc/MoltenVK/tree/v1.4.2-rc1-oclp1
-Für diese ältere GPU ist Vulkan-Funktionalität nicht in jeder beliebigen
-Anwendung garantiert. Die Runtime-Probes sind kein neuer Kernel-GPU-Treiber.
+Der Runtime-Cache gehört Macrinth. Vorhandene explizite Einstellungen
+haben Vorrang. Alternativ deaktivieren mit -Dmacrinth.vulkanLegacy=false.
+Bei Abstürzen zuerst nur eine neue Testinstanz/Testwelt verwenden.
 
-Was noch NICHT fertig ist
-Kein fertig gebautes .app oder DMG in diesem Archiv. Der Cloud-Computer
-läuft unter Linux; vollständiges Tauri/macOS-Build, Microsoft-Anmeldung,
-echte Modpack-Installation und kompletter Launch auf diesem Mac fehlen.
-Kein automatisches Update vom offiziellen Modrinth-Updater aktiviert.
-Ein öffentlicher produktiver Launcher braucht zusätzliche UI-, Update-,
-Auth- und Sicherheitstests sowie gegebenenfalls eigene App-Registrierung.
+TESTSTATUS UND GRENZEN
+Im Archiv ist KEINE kompilierte Macrinth.app und kein DMG.
+Der Linux-Frontend-Produktionsbuild, der Quellcode-Patch und zehn
+automatisierte Policy-Tests wurden erfolgreich ausgeführt.
+Die Intel-macOS-Rust-Modulprüfung ist keine vollständige native App.
+Der vollständige Tauri-Build, Java-Agent-Build auf diesem Cloud-Rechner
+(Netzwerkblockade beim Gradle-Download), Microsoft-/Modrinth-Anmeldung,
+echter Modpack-Download, Launcher-Start auf Finn-Lucas PC und Notarisierung
+sind noch nicht bestätigt. Kein Versprechen eines öffentlichen Releases.
+Eigene App-/Dienstregistrierung, Lizenzprüfung und Live-Tests sind vor
+einer Veröffentlichung erforderlich. Die integrierte offizielle
+Update-Funktion wird nicht aktiviert.
 
-Quellcode auf Intel-Mac vorbereiten und bauen
-1. ZIP entpacken; Sequoia-Umzug zuerst fertigstellen.
-2. Vorbereiten-Quellcode.command öffnen. Es lädt den exakt gepinnten
-   offiziellen Quellcode, prüft Commit und Patch, legt unter ~/Macrinth-source-0.1-Blue
-   einen neuen Ordner an und kopiert die gepinnte Runtime hinein.
-   Ein vorhandenes Verzeichnis wird nicht überschrieben.
-3. Build-Voraussetzungen installieren: Xcode, JDK 17, Node >=24.15, pnpm
-   12.11.2, Rust 1.95 via rustup (offizielle Quellen).
-4. Build-Mac.command öffnen. Es baut den Intel-Mac-Entwicklerbuild unter
-   target/x86_64-apple-darwin/release-with-thin-lto/bundle/macos/Macrinth.app.
-   Auf der alten CPU/HDD kann ein kompletter Rust+Gradle+Frontend-Build lange
-   dauern und viel Platz brauchen. Für eine Veröffentlichung sollte ein
-   separater macOS-CI-Build genutzt werden.
-5. Macrinth neben Modrinth testen, ohne die originalen Profile zu verändern.
-   Microsoft-Login und neues 26.4-Testprofil: zuerst Vanilla, dann Fabric/Sodium.
-   Im Log erwarten wir "Macrinth: Vulkan Legacy enabled" und Vulkan im Spiel.
-   Bei Problemen opt-out setzen, Logs sichern. Kein Systempatch erforderlich.
-
-Tests (siehe TESTS.txt)
-- Sieben Unit-Tests mit Rust 1.95 bestanden: Release-Erkennung, Hardware- und
-  Architekturgating, Opt-out, explizite Overrides, Vulkan-Auswahl, Runtime-
-  Cache und Manipulation/Symlink-Abweisung, No-op auf anderer Plattform.
-- Intel-macOS-Ziel: Rust-Modul als Metadaten erfolgreich kompiliert.
-- Patch auf sauberen Upstream-Quelldateien angewendet und Inhalt verglichen.
-- Kein vollständiger App-Link, kein echter Launcher-End-to-End-Test.
-
-GitHub Actions (optional, nur nach Zustimmung)
-- Dieses Verzeichnis als Inhalt eines PRIVATEN GitHub-Repository bereitstellen.
-- Die Workflow-Datei startet nicht automatisch. Vor manuellem Start das
-  verbleibende inkludierte GitHub-Actions-Budget prüfen. Keine Mehrkosten
-  ohne Zustimmung. Der Job ist auf 90 Minuten begrenzt.
-- Actions > Macrinth Intel macOS test build > Run workflow.
-- Intel-Mac-Runner macos-15-intel; verifiziert zum 28.12.2026:
-  https://docs.github.com/en/actions/reference/runners/github-hosted-runners
-- Nach erfolgreichem Build: Artifact Macrinth-0.1-Blue-Intel, enthält
-  die Mac-App-ZIP mit SHA256 und Lizenzhinweisen. Keine signierte/notarisierte
-  Release-App. Starttest mit neuem Profil und eigenem Minecraft-Konto.
-- Der Workflow wurde vorbereitet, jedoch noch nicht auf macOS ausgeführt.
+SICHERER ERSTER TEST NACH DEM BUILD
+1. Macrinth separat starten. Bestehendes Modrinth unverändert lassen.
+2. Microsoft-Konto auf dem offiziellen Anmeldedialog anmelden und
+   eine neue Vanilla-Instanz Minecraft 26.4 erstellen.
+3. Vulkan Legacy automatisch aktiviert lassen. Eine neue Welt öffnen,
+   F3 prüfen: Vulkan/MoltenVK und keine Grafikfehler.
+4. Zweites Fabric-Testprofil anlegen, Mods einzeln hinzufügen.
+   Erst nach erfolgreichem Test eigene Instanzen/Welten importieren.
+5. Bei Fehlern den Launcher-Log und Spiel-Log sichern; niemals Passwörter
+   oder Account-Token weitergeben.

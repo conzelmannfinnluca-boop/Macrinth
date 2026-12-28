@@ -23,3 +23,17 @@ retro: primary #6aa9ff, text #000000, button contrast 8.73:1 — PASS
 No actual browser/UI or macOS app build test: Chromium executable unavailable.
 
 Full desktop frontend production build passed on Linux: i18n coverage, API client TypeScript declarations, vue-tsc, Vite, 3/3 Turbo tasks successful. Upstream compatibility warnings for BigInt in generated event code and Ace eval remain. Native Tauri executable not yet built.
+
+Version 0.2 (2026-12-28):
+- Rust policy tests: 7/7 PASS, including explicit overrides and cache safety.
+- JS settings policy tests: 3/3 PASS, version gating, toggle idempotency,
+  explicit library override.
+- Rust module compiled as metadata for x86_64-apple-darwin.
+- Patch applied to exact pinned HEAD files, all 25 changed files matched bytes.
+- Forced full frontend build using actual pnpm 12.11.2: 3/3 Turbo tasks passed (i18n, API TypeScript declarations, Vue type check, Vite).
+- Native pnpm 12.11.2 archive verified against official npm integrity;
+  Apple Darwin executable identified as x86_64 Mach-O.
+- Node, Java, Rust, and pnpm bootstrap URLs & SHA-256 pinned; shell syntax
+  checked. Apple tools and actual local bootstrap not executed on macOS.
+- Java Gradle wrapper build attempted on Linux; download could not connect
+  under the cloud network configuration. Java-agent build not verified.
