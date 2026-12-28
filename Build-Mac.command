@@ -1,6 +1,6 @@
 #!/bin/bash
 set -euo pipefail
-DEST="${1:-$HOME/Macrinth-source-0.2-Blue}"
+DEST="${1:-$HOME/Macrinth-source-0.3-Navy}"
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == x86_64 ]] || { echo "Der Intel-Mac-Build benötigt macOS x86_64."; exit 1; }
 [[ -d "$DEST/packages/app-lib/src/launcher/vulkan-legacy" ]] || { echo "Zuerst Vorbereiten-Quellcode.command ausführen."; exit 1; }
 for tool in git cargo rustc node pnpm java xcrun lipo; do

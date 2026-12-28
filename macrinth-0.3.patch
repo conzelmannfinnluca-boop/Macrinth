@@ -11,6 +11,393 @@ index e5e4044..bf93bd1 100644
  
  		<link rel="stylesheet" href="/src/assets/stylesheets/global.css" />
  	</head>
+diff --git a/apps/app-frontend/src/App.vue b/apps/app-frontend/src/App.vue
+index a573e0b..e3d1481 100644
+--- a/apps/app-frontend/src/App.vue
++++ b/apps/app-frontend/src/App.vue
+@@ -4,6 +4,11 @@ import {
+ 	ArrowBigUpDashIcon,
+ 	ArrowLeftRightIcon,
+ 	CompassIcon,
++	HomeIcon,
++	PackageIcon,
++	LayersIcon,
++	SunIcon,
++	SearchIcon,
+ 	ImageIcon,
+ 	LogInIcon,
+ 	LogOutIcon,
+@@ -603,6 +608,10 @@ const messages = defineMessages({
+ 		id: 'app.ads-consent.accept',
+ 		defaultMessage: 'Accept all',
+ 	},
++	navMods: { id: 'macrinth.nav.mods', defaultMessage: 'Browse mods' },
++	navPacks: { id: 'macrinth.nav.modpacks', defaultMessage: 'Modpacks' },
++	navResources: { id: 'macrinth.nav.resources', defaultMessage: 'Resource packs' },
++	navShaders: { id: 'macrinth.nav.shaders', defaultMessage: 'Shaders' },
+ 	home: {
+ 		id: 'app.nav.home',
+ 		defaultMessage: 'Home',
+@@ -2063,24 +2072,50 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 		>
+ 			<NavButton
+ 				v-tooltip.right="formatMessage(messages.home)"
++				:label="formatMessage(messages.home)"
+ 				to="/"
+ 				:is-primary="(route) => route.path === '/'"
+ 			>
+-				<PlayIcon class="ml-0.5" />
++				<HomeIcon />
+ 			</NavButton>
+ 			<NavButton
+ 				v-tooltip.right="formatMessage(commonMessages.discoverContentLabel)"
++				:label="formatMessage(messages.navPacks)"
+ 				to="/browse/modpack"
+-				:is-primary="() => route.path.startsWith('/browse') && !route.query.i && !route.query.sid"
++				:is-primary="
++					() => route.path.startsWith('/browse/modpack') && !route.query.i && !route.query.sid
++				"
+ 				:is-subpage="
+ 					(route) => route.path.startsWith('/project') && !route.query.i && !route.query.sid
+ 				"
+ 			>
+-				<CompassIcon />
++				<PackageIcon />
++			</NavButton>
++			<NavButton
++				class="macrinth-extra-nav"
++				:label="formatMessage(messages.navMods)"
++				to="/browse/mod"
++			>
++				<SearchIcon />
++			</NavButton>
++			<NavButton
++				class="macrinth-extra-nav"
++				:label="formatMessage(messages.navResources)"
++				to="/browse/resourcepack"
++			>
++				<LayersIcon />
++			</NavButton>
++			<NavButton
++				class="macrinth-extra-nav"
++				:label="formatMessage(messages.navShaders)"
++				to="/browse/shader"
++			>
++				<SunIcon />
+ 			</NavButton>
+ 			<NavButton
+ 				v-if="appSettings.showSkinSelectorInSidebar"
+ 				v-tooltip.right="formatMessage(appMessages.skinSelectorLabel)"
++				:label="formatMessage(appMessages.skinSelectorLabel)"
+ 				to="/skins"
+ 			>
+ 				<ShirtIcon />
+@@ -2088,12 +2123,14 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 			<NavButton
+ 				v-if="globalSyncedOptionsQuery.data.value?.screenshots"
+ 				v-tooltip.right="formatMessage(messages.screenshots)"
++				:label="formatMessage(messages.screenshots)"
+ 				to="/screenshots"
+ 			>
+ 				<ImageIcon />
+ 			</NavButton>
+ 			<NavButton
+ 				v-tooltip.right="formatMessage(messages.modrinthHosting)"
++				:label="formatMessage(messages.modrinthHosting)"
+ 				to="/hosting/manage"
+ 				:is-primary="(r) => r.path === '/hosting/manage' || r.path === '/hosting/manage/'"
+ 				:is-subpage="
+@@ -2108,6 +2145,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 				<QuickInstanceSwitcher>
+ 					<NavButton
+ 						v-tooltip.right="formatMessage(messages.createNewInstance)"
++						:label="formatMessage(messages.createNewInstance)"
+ 						:to="() => installationModal?.show()"
+ 						:disabled="offline"
+ 					>
+@@ -2117,6 +2155,7 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 			</suspense>
+ 			<NavButton
+ 				v-tooltip.right="formatMessage(commonMessages.settingsLabel)"
++				:label="formatMessage(commonMessages.settingsLabel)"
+ 				:to="settingsActions.openSettings"
+ 			>
+ 				<SettingsIcon />
+@@ -2333,6 +2372,9 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ .app-contents {
+ 	--top-bar-height: 3rem;
+ 	--left-bar-width: 4rem;
++	@media (min-width: 1240px) {
++		--left-bar-width: 12.5rem;
++	}
+ }
+ 
+ .app-grid-layout {
+@@ -2346,6 +2388,15 @@ provideAppUpdateDownloadProgress(appUpdateDownload)
+ 	height: 100vh;
+ }
+ 
++.macrinth-extra-nav {
++	display: none;
++}
++@media (min-width: 1240px) {
++	.macrinth-extra-nav {
++		display: flex;
++	}
++}
++
+ .app-grid-navbar {
+ 	grid-area: nav;
+ 	min-height: 0;
+diff --git a/apps/app-frontend/src/app/shell/sidebar/index.vue b/apps/app-frontend/src/app/shell/sidebar/index.vue
+index 6a3d121..690e0b0 100644
+--- a/apps/app-frontend/src/app/shell/sidebar/index.vue
++++ b/apps/app-frontend/src/app/shell/sidebar/index.vue
+@@ -14,6 +14,7 @@ import type { ModrinthCredentials } from '@/helpers/mr_auth'
+ import { injectOnboardingChecklist } from '@/providers/onboarding-checklist'
+ 
+ import Promotion from './promotion.vue'
++import VulkanLegacyCard from './vulkan-legacy-card.vue'
+ 
+ const props = defineProps<{
+ 	credentials: ModrinthCredentials | null | undefined
+@@ -118,6 +119,7 @@ const messages = defineMessages({
+ 					class="sidebar-default-content hidden flex-col pb-2 pt-1"
+ 					:class="{ 'sidebar-enabled': visible }"
+ 				>
++					<VulkanLegacyCard />
+ 					<section v-show="hasLoggedIntoMinecraft" class="px-4 py-2">
+ 						<div class="mb-2 flex h-6 items-center">
+ 							<h3 class="m-0 min-w-0 truncate text-base font-semibold text-contrast">
+diff --git a/apps/app-frontend/src/app/shell/sidebar/vulkan-legacy-card.vue b/apps/app-frontend/src/app/shell/sidebar/vulkan-legacy-card.vue
+new file mode 100644
+index 0000000..fd9bd4d
+--- /dev/null
++++ b/apps/app-frontend/src/app/shell/sidebar/vulkan-legacy-card.vue
+@@ -0,0 +1,80 @@
++<script setup lang="ts">
++import { defineMessages, Toggle, useVIntl } from '@modrinth/ui'
++import { arch, platform } from '@tauri-apps/plugin-os'
++import { computed } from 'vue'
++
++import {
++	hasLegacyLibraryOverride,
++	legacyAutomatic,
++	setLegacyAutomatic,
++} from '@/features/java/vulkan-legacy'
++import { useDefaultInstanceSettings } from '@/features/settings/instance-defaults/use-default-instance-settings'
++import { injectSettingsActions } from '@/features/settings/settings-actions'
++
++const { formatMessage } = useVIntl()
++const actions = injectSettingsActions()
++const supportedHost = platform() === 'macos' && arch() === 'x86_64'
++const { settings } = useDefaultInstanceSettings(
++	(value) => ({ args: value.extra_launch_args.join(' ') }),
++	(value) => ({ extra_launch_args: value.args.trim().split(/\s+/).filter(Boolean) }),
++)
++const enabled = computed(() => legacyAutomatic(settings.value?.args ?? ''))
++const custom = computed(() => hasLegacyLibraryOverride(settings.value?.args ?? ''))
++function toggle(value: boolean) {
++	if (settings.value && !custom.value) {
++		settings.value.args = setLegacyAutomatic(settings.value.args, value)
++	}
++}
++const messages = defineMessages({
++	title: { id: 'macrinth.vulkan-legacy.title', defaultMessage: 'Vulkan Legacy' },
++	auto: { id: 'macrinth.sidebar.vulkan-auto', defaultMessage: 'Automatic' },
++	off: { id: 'macrinth.sidebar.vulkan-off', defaultMessage: 'Off' },
++	custom: { id: 'macrinth.sidebar.vulkan-custom', defaultMessage: 'Custom library' },
++	desc: {
++		id: 'macrinth.sidebar.vulkan-description',
++		defaultMessage: 'Intel Haswell compatibility · hardware checked at launch',
++	},
++	scope: {
++		id: 'macrinth.sidebar.vulkan-scope',
++		defaultMessage: 'Default for supported versions. Instance overrides take priority.',
++	},
++	settings: { id: 'macrinth.sidebar.vulkan-settings', defaultMessage: 'Java & memory settings' },
++	toggle: {
++		id: 'macrinth.vulkan-legacy.toggle',
++		defaultMessage: 'Automatically enable Vulkan Legacy',
++	},
++})
++</script>
++<template>
++	<section
++		v-if="supportedHost && settings"
++		class="mx-4 my-2 flex flex-col gap-2 rounded-xl border border-surface-5 bg-surface-3 p-3"
++	>
++		<div class="flex items-center justify-between gap-2">
++			<h3 class="m-0 text-base font-semibold text-contrast">{{ formatMessage(messages.title) }}</h3>
++			<span
++				class="rounded-md bg-brand-highlight px-2 py-1 text-xs font-medium text-brand"
++				aria-live="polite"
++			>
++				{{ formatMessage(custom ? messages.custom : enabled ? messages.auto : messages.off) }}
++			</span>
++		</div>
++		<div class="flex items-center justify-between gap-3">
++			<p class="m-0 text-sm text-secondary">{{ formatMessage(messages.desc) }}</p>
++			<Toggle
++				id="sidebar-vulkan-legacy"
++				:model-value="enabled"
++				:disabled="custom"
++				:aria-label="formatMessage(messages.toggle)"
++				@update:model-value="toggle"
++			/>
++		</div>
++		<p class="m-0 text-xs text-secondary">{{ formatMessage(messages.scope) }}</p>
++		<button
++			class="border-none bg-transparent p-0 text-left text-xs font-medium text-brand hover:underline cursor-pointer"
++			@click="actions.openInstanceDefaults('java')"
++		>
++			{{ formatMessage(messages.settings) }}
++		</button>
++	</section>
++</template>
+diff --git a/apps/app-frontend/src/app/shell/title-bar/index.vue b/apps/app-frontend/src/app/shell/title-bar/index.vue
+index 9a31844..743f946 100644
+--- a/apps/app-frontend/src/app/shell/title-bar/index.vue
++++ b/apps/app-frontend/src/app/shell/title-bar/index.vue
+@@ -1,7 +1,10 @@
+ <script setup lang="ts">
+-import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon } from '@modrinth/assets'
+-import { defineMessages, IconButton, TextLogo, useVIntl } from '@modrinth/ui'
+-import { useRouter } from 'vue-router'
++import { ChevronLeftIcon, ChevronRightIcon, RightArrowIcon, SearchIcon } from '@modrinth/assets'
++import { defineMessages, IconButton, useVIntl } from '@modrinth/ui'
++import { ref } from 'vue'
++import { useRoute, useRouter } from 'vue-router'
++
++import { injectSettingsActions } from '@/features/settings/settings-actions'
+ 
+ import AppActionBar from './action-bar.vue'
+ import Breadcrumbs from './breadcrumbs.vue'
+@@ -19,8 +22,27 @@ const emit = defineEmits<{
+ }>()
+ 
+ const router = useRouter()
++const settingsActions = injectSettingsActions()
++const route = useRoute()
++const searchText = ref('')
++function search() {
++	const q = searchText.value.trim()
++	if (!q) return
++	const chosen = route.params.projectType
++	const category =
++		typeof chosen === 'string' && ['mod', 'modpack', 'shader', 'resourcepack'].includes(chosen)
++			? chosen
++			: 'mod'
++	void router.push({ path: '/browse/' + category, query: { q } })
++}
+ const { formatMessage } = useVIntl()
+ const messages = defineMessages({
++	home: { id: 'app.nav.home', defaultMessage: 'Home' },
++	browse: { id: 'macrinth.nav.mods', defaultMessage: 'Browse mods' },
++	packs: { id: 'macrinth.nav.modpacks', defaultMessage: 'Modpacks' },
++	library: { id: 'macrinth.nav.library', defaultMessage: 'Library' },
++	search: { id: 'macrinth.nav.search', defaultMessage: 'Search content…' },
++	settings: { id: 'macrinth.nav.settings', defaultMessage: 'Settings' },
+ 	goBack: { id: 'app.navigation.go-back', defaultMessage: 'Go back' },
+ 	goForward: { id: 'app.navigation.go-forward', defaultMessage: 'Go forward' },
+ 	nextImage: { id: 'app.navigation.next-image', defaultMessage: 'Next image' },
+@@ -33,7 +55,57 @@ const messages = defineMessages({
+ 		class="app-title-bar relative z-[2] flex bg-bg-raised pl-1 [grid-area:status] [.mac-traffic-lights_&]:pl-20"
+ 	>
+ 		<div data-tauri-drag-region class="flex min-w-0 flex-1 items-center overflow-hidden p-2">
+-			<TextLogo class="h-7 w-auto shrink-0 text-contrast pointer-events-none" />
++			<div class="flex shrink-0 items-center gap-2 text-contrast pointer-events-none">
++				<svg class="size-7 text-brand" aria-hidden="true" viewBox="0 0 36 36" fill="none">
++					<path
++						d="M5 29V8L18 21L31 8V29"
++						stroke="currentColor"
++						stroke-width="5"
++						stroke-linecap="round"
++						stroke-linejoin="round"
++					/>
++				</svg>
++				<span class="text-xl font-bold">Macrinth</span>
++			</div>
++			<nav class="macrinth-top-nav ml-4 hidden items-center gap-1">
++				<RouterLink
++					to="/"
++					active-class=""
++					exact-active-class=""
++					:class="{ 'macrinth-active': route.path === '/' && !route.hash }"
++					class="macrinth-tab"
++					>{{ formatMessage(messages.home) }}</RouterLink
++				>
++				<RouterLink to="/browse/mod" class="macrinth-tab">{{
++					formatMessage(messages.browse)
++				}}</RouterLink>
++				<RouterLink
++					to="/#macrinth-library"
++					active-class=""
++					exact-active-class=""
++					:class="{ 'macrinth-active': route.path === '/' && route.hash === '#macrinth-library' }"
++					class="macrinth-tab"
++					>{{ formatMessage(messages.library) }}</RouterLink
++				>
++				<RouterLink to="/browse/modpack" class="macrinth-tab">{{
++					formatMessage(messages.packs)
++				}}</RouterLink>
++				<button class="macrinth-tab" @click="settingsActions.openSettings()">
++					{{ formatMessage(messages.settings) }}
++				</button>
++			</nav>
++			<form
++				class="macrinth-top-search ml-3 hidden min-w-0 items-center gap-2 rounded-lg border border-surface-5 bg-surface-4 px-2 py-1"
++				@submit.prevent="search"
++			>
++				<SearchIcon class="size-4 shrink-0 text-secondary" aria-hidden="true" />
++				<input
++					v-model="searchText"
++					:aria-label="formatMessage(messages.search)"
++					:placeholder="formatMessage(messages.search)"
++					class="min-w-0 w-36 border-none bg-transparent p-0 text-sm text-contrast outline-none"
++				/>
++			</form>
+ 			<div data-tauri-drag-region class="ml-2 flex shrink-0 items-center gap-2">
+ 				<IconButton
+ 					type="outlined"
+@@ -88,4 +160,37 @@ const messages = defineMessages({
+ 	height: var(--top-bar-height);
+ 	padding-right: var(--window-controls-width, 0px);
+ }
++@media (min-width: 1600px) {
++	.macrinth-top-search {
++		display: flex;
++	}
++}
++@media (min-width: 1240px) {
++	.macrinth-top-nav {
++		display: flex;
++	}
++}
++.macrinth-top-nav,
++.macrinth-top-search,
++.macrinth-top-search input,
++.macrinth-tab {
++	-webkit-app-region: no-drag;
++}
++.macrinth-tab {
++	padding: 0.4rem 0.65rem;
++	border-radius: 0.5rem;
++	font-size: 0.875rem;
++	color: var(--color-base);
++	background: transparent;
++	border: 0;
++	text-decoration: none;
++	cursor: pointer;
++	white-space: nowrap;
++}
++.macrinth-tab:hover,
++.macrinth-tab.router-link-exact-active,
++.macrinth-tab.macrinth-active {
++	background: var(--surface-4);
++	color: var(--color-contrast);
++}
+ </style>
 diff --git a/apps/app-frontend/src/assets/icons/add-project.svg b/apps/app-frontend/src/assets/icons/add-project.svg
 index 8a16653..64eafe3 100644
 --- a/apps/app-frontend/src/assets/icons/add-project.svg
@@ -110,6 +497,89 @@ index b526f23..33df522 100644
    <path
      d="M1061.19244,770.9947h-480.294a1.19069,1.19069,0,0,1,0-2.38137h480.294a1.19068,1.19068,0,1,1,0,2.38137Z"
      transform="translate(-137.61687 -129.0053)" fill="#cacaca"/>
+diff --git a/apps/app-frontend/src/components/ui/NavButton.vue b/apps/app-frontend/src/components/ui/NavButton.vue
+index 88e2974..38f25ab 100644
+--- a/apps/app-frontend/src/components/ui/NavButton.vue
++++ b/apps/app-frontend/src/components/ui/NavButton.vue
+@@ -8,12 +8,14 @@
+ 		:class="{
+ 			'router-link-active': isPrimary && isPrimary(route),
+ 			'subpage-active': isSubpage && isSubpage(route),
++			'nav-button-labeled': label,
+ 			disabled: disabled,
+ 		}"
+ 		class="nav-button border-none text-primary cursor-pointer w-12 rounded-full h-12 flex items-center justify-center text-2xl transition-all bg-transparent hover:bg-button-bg hover:text-contrast active:scale-95 disabled:active:scale-100"
+ 		@click="onClick"
+ 	>
+ 		<slot />
++		<span v-if="label" class="nav-label">{{ label }}</span>
+ 	</component>
+ </template>
+ 
+@@ -29,6 +31,7 @@ type RouteFunction = (route: RouteLocationNormalizedLoaded) => boolean
+ const props = withDefaults(
+ 	defineProps<{
+ 		to: (() => void) | string
++		label?: string
+ 		isPrimary?: RouteFunction
+ 		isSubpage?: RouteFunction
+ 		highlightOverride?: boolean
+@@ -90,4 +93,43 @@ defineOptions({
+ .subpage-active {
+ 	@apply text-contrast bg-button-bg;
+ }
++
++.nav-label {
++	display: none;
++}
++@media (min-width: 1240px) {
++	.nav-button-labeled {
++		width: 100%;
++		min-width: 0;
++		justify-content: flex-start;
++		padding: 0 0.75rem;
++		gap: 0.75rem;
++		border-radius: 0.6rem;
++		font-size: 1.125rem;
++	}
++	.nav-button-labeled::before {
++		border-radius: 0.6rem;
++	}
++	.nav-button-labeled > :deep(svg) {
++		flex-shrink: 0;
++		width: 1.25rem;
++		height: 1.25rem;
++	}
++	.nav-label {
++		display: block;
++		min-width: 0;
++		overflow: hidden;
++		white-space: nowrap;
++		text-overflow: ellipsis;
++		font-size: 0.875rem;
++		font-weight: 500;
++	}
++	.nav-button-labeled.router-link-active {
++		background: var(--color-blue-700);
++		color: #fff;
++	}
++	.nav-button-labeled.router-link-active::before {
++		opacity: 0;
++	}
++}
+ </style>
+diff --git a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
+index d4f8fcf..6c43a08 100644
+--- a/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
++++ b/apps/app-frontend/src/components/ui/QuickInstanceSwitcher.vue
+@@ -351,6 +351,7 @@ function handleInstanceKeydown(event, instance) {
+ 					v-for="instance in recentInstances"
+ 					:key="instance.id"
+ 					v-tooltip.right="instance.name"
++					:label="instance.name"
+ 					class="quick-instance-item relative"
+ 					:to="instancePath(instance.id)"
+ 					:is-primary="(r) => isInstanceRoute(r, instance.id)"
 diff --git a/apps/app-frontend/src/components/ui/SplashScreen.vue b/apps/app-frontend/src/components/ui/SplashScreen.vue
 index 28de976..b0b24a4 100644
 --- a/apps/app-frontend/src/components/ui/SplashScreen.vue
@@ -456,6 +926,261 @@ index 0000000..b3fe631
 +	if (!enabled) retained.push(LEGACY_OPT_OUT)
 +	return retained.join(' ')
 +}
+diff --git a/apps/app-frontend/src/features/library/pages/library-page/components/LibrarySection.vue b/apps/app-frontend/src/features/library/pages/library-page/components/LibrarySection.vue
+index 453875f..f7e934e 100644
+--- a/apps/app-frontend/src/features/library/pages/library-page/components/LibrarySection.vue
++++ b/apps/app-frontend/src/features/library/pages/library-page/components/LibrarySection.vue
+@@ -264,7 +264,11 @@ function handleToggleInstance(groupId: string, instanceId: string, shiftKey: boo
+ 
+ <template>
+ 	<InstanceGroupDnd>
+-		<section data-library-page-background class="flex flex-col gap-3 pb-16 min-h-[500px]">
++		<section
++			id="macrinth-library"
++			data-library-page-background
++			class="flex flex-col gap-3 pb-16 min-h-[500px]"
++		>
+ 			<h2 class="m-0 text-2xl font-semibold text-contrast">
+ 				{{ formatMessage(messages.library) }}
+ 			</h2>
+diff --git a/apps/app-frontend/src/features/library/pages/library-page/components/WelcomeScreen.vue b/apps/app-frontend/src/features/library/pages/library-page/components/WelcomeScreen.vue
+index e748029..92bf807 100644
+--- a/apps/app-frontend/src/features/library/pages/library-page/components/WelcomeScreen.vue
++++ b/apps/app-frontend/src/features/library/pages/library-page/components/WelcomeScreen.vue
+@@ -1,46 +1,34 @@
+ <script setup lang="ts">
+ import { ImportIcon, PlusIcon } from '@modrinth/assets'
+-import { Button, defineMessages, IntlFormatted, useVIntl } from '@modrinth/ui'
++import { Button, defineMessages, useVIntl } from '@modrinth/ui'
+ import { useEventListener, useOnline } from '@vueuse/core'
+ 
+-import modrinthSocialIcon from '@/assets/welcome/modrinth-social-icon.png'
+ import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
+ 
++const props = defineProps<{ compact?: boolean }>()
+ const instanceCreation = injectInstanceCreation()
+ const online = useOnline()
+-
+ const { formatMessage } = useVIntl()
+-
+ const messages = defineMessages({
+-	welcomeTitle: {
+-		id: 'app.welcome-screen.title',
+-		defaultMessage: 'Welcome to Modrinth',
+-	},
++	welcomeTitle: { id: 'macrinth.welcome.title', defaultMessage: 'Welcome to Macrinth' },
+ 	welcomeDescription: {
+-		id: 'app.welcome-screen.description',
+-		defaultMessage: 'Ready to start playing?',
++		id: 'macrinth.welcome.description',
++		defaultMessage: 'Ready to start playing? Manage, discover and launch Minecraft mods.',
+ 	},
+ 	createInstance: {
+ 		id: 'app.welcome-screen.create-instance',
+ 		defaultMessage: 'Create an instance',
+ 	},
+-	quickCreateHint: {
+-		id: 'app.welcome-screen.quick-create-hint',
+-		defaultMessage: 'Press <shortcut>N</shortcut> to quick create an instance',
+-	},
+-	importPrompt: {
+-		id: 'app.welcome-screen.import-prompt',
+-		defaultMessage: 'Escaping another launcher?',
+-	},
+ 	importFromLauncher: {
+ 		id: 'app.welcome-screen.import-from-launcher',
+ 		defaultMessage: 'Import from launcher',
+ 	},
++	explore: { id: 'macrinth.welcome.explore', defaultMessage: 'Discover mods and modpacks' },
+ })
+-
+ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+ 	const target = event.target as HTMLElement | null
+ 	if (
++		props.compact ||
+ 		event.key.toLowerCase() !== 'n' ||
+ 		event.repeat ||
+ 		event.metaKey ||
+@@ -48,85 +36,66 @@ useEventListener(window, 'keydown', (event: KeyboardEvent) => {
+ 		event.altKey ||
+ 		target?.isContentEditable ||
+ 		['INPUT', 'TEXTAREA', 'SELECT'].includes(target?.tagName ?? '')
+-	) {
++	)
+ 		return
+-	}
+-
+ 	if (online.value) {
+ 		event.preventDefault()
+ 		instanceCreation.showCreationModal()
+ 	}
+ })
+ </script>
+-
+ <template>
+-	<div class="flex flex-col min-h-full px-6 pb-6 pt-16">
+-		<div class="relative flex grow items-center justify-center">
+-			<div class="relative isolate flex flex-col items-center gap-6">
+-				<div
+-					class="dot-pattern pointer-events-none absolute left-1/2 -top-52 -z-10 h-[29.875rem] w-[min(25.9375rem,80vw)] -translate-x-1/2 rounded-2xl [@media(max-height:700px)]:h-[23rem]"
+-					aria-hidden="true"
+-				/>
+-				<div class="size-[6.25rem]">
+-					<img :src="modrinthSocialIcon" alt="" class="pointer-events-none size-full" />
+-				</div>
+-				<div class="flex flex-col items-center gap-2">
+-					<h1 class="m-0 flex items-center gap-2 text-2xl font-semibold leading-8 text-contrast">
+-						{{ formatMessage(messages.welcomeTitle) }}
+-					</h1>
+-					<p class="m-0 text-center text-base leading-6 text-primary">
+-						{{ formatMessage(messages.welcomeDescription) }}
+-					</p>
+-				</div>
+-				<div class="flex w-72 flex-col items-center gap-4">
+-					<Button
+-						type="colored"
+-						color="brand"
+-						size="lg"
+-						:disabled="!online"
+-						@click="instanceCreation.showCreationModal()"
+-					>
+-						<PlusIcon aria-hidden="true" />
+-						{{ formatMessage(messages.createInstance) }}
+-					</Button>
+-					<span class="flex items-center gap-1 text-sm leading-5 text-secondary">
+-						<IntlFormatted :message-id="messages.quickCreateHint">
+-							<template #shortcut="{ children }">
+-								<kbd
+-									class="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-surface-5 bg-surface-4 px-1 text-xs font-normal leading-4 text-primary"
+-								>
+-									<component :is="() => children" />
+-								</kbd>
+-							</template>
+-						</IntlFormatted>
+-					</span>
+-				</div>
+-			</div>
+-		</div>
++	<div class="flex flex-col gap-4" :class="{ 'p-6': !compact }">
+ 		<div
+-			class="flex flex-col h-max items-center justify-end gap-4 text-sm leading-5 text-secondary"
++			class="macrinth-welcome-banner flex items-center gap-5 rounded-xl border border-surface-5 p-5"
+ 		>
+-			<span class="whitespace-nowrap">{{ formatMessage(messages.importPrompt) }}</span>
++			<div
++				class="flex size-16 shrink-0 items-center justify-center rounded-xl bg-brand text-[--color-accent-contrast]"
++			>
++				<svg class="size-10" aria-hidden="true" viewBox="0 0 36 36" fill="none">
++					<path
++						d="M5 29V8L18 21L31 8V29"
++						stroke="currentColor"
++						stroke-width="5"
++						stroke-linecap="round"
++						stroke-linejoin="round"
++					/>
++				</svg>
++			</div>
++			<div class="min-w-0">
++				<h1 class="m-0 text-2xl font-semibold leading-8 text-contrast">
++					{{ formatMessage(messages.welcomeTitle) }}
++				</h1>
++				<p class="m-0 mt-1 text-base text-primary">
++					{{ formatMessage(messages.welcomeDescription) }}
++				</p>
++			</div>
++		</div>
++		<div class="flex flex-wrap gap-3">
++			<Button
++				type="colored"
++				color="brand"
++				size="lg"
++				:disabled="!online"
++				@click="instanceCreation.showCreationModal()"
++			>
++				<PlusIcon aria-hidden="true" />{{ formatMessage(messages.createInstance) }}
++			</Button>
+ 			<Button size="lg" :disabled="!online" @click="instanceCreation.showImportModal()">
+-				<ImportIcon aria-hidden="true" />
+-				{{ formatMessage(messages.importFromLauncher) }}
++				<ImportIcon aria-hidden="true" />{{ formatMessage(messages.importFromLauncher) }}
+ 			</Button>
++			<RouterLink
++				v-if="!compact"
++				to="/browse/modpack"
++				class="rounded-lg border border-surface-5 px-4 py-2 text-brand hover:bg-button-bg"
++			>
++				{{ formatMessage(messages.explore) }}
++			</RouterLink>
+ 		</div>
+ 	</div>
+ </template>
+-
+ <style scoped>
+-.dot-pattern {
+-	background-image: radial-gradient(
+-		circle,
+-		color-mix(in srgb, var(--color-text-primary) 25%, transparent) 0.5px,
+-		transparent 0.75px
+-	);
+-	background-size: 0.5625rem 0.5625rem;
+-	opacity: 0.8;
+-	-webkit-mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
+-	mask-image: radial-gradient(ellipse at center, black 10%, transparent 68%);
+-	-webkit-mask-repeat: no-repeat;
+-	mask-repeat: no-repeat;
++.macrinth-welcome-banner {
++	background: var(--brand-gradient-strong-bg);
+ }
+ </style>
+diff --git a/apps/app-frontend/src/features/library/pages/library-page/index.vue b/apps/app-frontend/src/features/library/pages/library-page/index.vue
+index 648dcfe..abed58d 100644
+--- a/apps/app-frontend/src/features/library/pages/library-page/index.vue
++++ b/apps/app-frontend/src/features/library/pages/library-page/index.vue
+@@ -14,7 +14,7 @@ import { useQuery, useQueryClient } from '@tanstack/vue-query'
+ import { useSessionStorage } from '@vueuse/core'
+ import dayjs from 'dayjs'
+ import { computed, ref, watch } from 'vue'
+-import { onBeforeRouteLeave } from 'vue-router'
++import { onBeforeRouteLeave, useRoute } from 'vue-router'
+ 
+ import { useAppSettings } from '@/composables/use-app-settings.ts'
+ import { injectInstanceCreation } from '@/features/instances/instance-creation-context'
+@@ -47,6 +47,14 @@ const auth = injectAuth()
+ const modrinthClient = injectModrinthClient()
+ const queryClient = useQueryClient()
+ const scrollTop = useSessionStorage('library-scroll-top', 0)
++const route = useRoute()
++watch(
++	() => route.hash,
++	(hash) => {
++		if (hash === '#macrinth-library')
++			requestAnimationFrame(() => document.getElementById('macrinth-library')?.scrollIntoView())
++	},
++)
+ 
+ const getViewport = () => document.querySelector('.app-viewport')
+ 
+@@ -55,7 +63,11 @@ onBeforeRouteLeave(() => {
+ })
+ 
+ function restoreScroll() {
+-	requestAnimationFrame(() => getViewport()?.scrollTo(0, scrollTop.value))
++	requestAnimationFrame(() => {
++		if (route.hash === '#macrinth-library')
++			document.getElementById('macrinth-library')?.scrollIntoView()
++		else getViewport()?.scrollTo(0, scrollTop.value)
++	})
+ }
+ 
+ const messages = defineMessages({
+@@ -148,6 +160,7 @@ function openPageContextMenu(event: MouseEvent) {
+ 		class="flex flex-col gap-6 p-6"
+ 		@contextmenu="openPageContextMenu"
+ 	>
++		<WelcomeScreen compact />
+ 		<RecentWorldsList
+ 			v-if="recentInstances.length > 0 && appSettings.showJumpIn"
+ 			:recent-instances="recentInstances"
 diff --git a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue b/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
 index 56a83b1..3ae5e79 100644
 --- a/apps/app-frontend/src/features/settings/app-settings-modal/index.vue
@@ -517,10 +1242,10 @@ index 4d6f778..ad341c9 100644
  					<h2 class="m-0 text-lg font-semibold text-contrast">
  						{{ formatMessage(messages.environmentVariablesTitle) }}
 diff --git a/apps/app-frontend/src/locales/de-CH/index.json b/apps/app-frontend/src/locales/de-CH/index.json
-index 917a298..9eeeb9e 100644
+index 917a298..c00d6ee 100644
 --- a/apps/app-frontend/src/locales/de-CH/index.json
 +++ b/apps/app-frontend/src/locales/de-CH/index.json
-@@ -4837,5 +4837,32 @@
+@@ -4837,5 +4837,80 @@
    },
    "settings.sidebar.label.display": {
      "message": "Anzeige"
@@ -551,13 +1276,61 @@ index 917a298..9eeeb9e 100644
 +  },
 +  "macrinth.app-version": {
 +    "message": "Macrinth {version}"
++  },
++  "macrinth.nav.mods": {
++    "message": "Mods entdecken"
++  },
++  "macrinth.nav.modpacks": {
++    "message": "Modpacks"
++  },
++  "macrinth.nav.resources": {
++    "message": "Ressourcenpakete"
++  },
++  "macrinth.nav.shaders": {
++    "message": "Shader"
++  },
++  "macrinth.nav.settings": {
++    "message": "Einstellungen"
++  },
++  "macrinth.sidebar.vulkan-auto": {
++    "message": "Automatisch"
++  },
++  "macrinth.sidebar.vulkan-off": {
++    "message": "Aus"
++  },
++  "macrinth.sidebar.vulkan-custom": {
++    "message": "Eigene Bibliothek"
++  },
++  "macrinth.sidebar.vulkan-description": {
++    "message": "Intel-Haswell-Kompatibilität · Prüfung beim Start"
++  },
++  "macrinth.sidebar.vulkan-scope": {
++    "message": "Standard für unterstützte Versionen. Instanz-Einstellungen haben Vorrang."
++  },
++  "macrinth.sidebar.vulkan-settings": {
++    "message": "Java & Speicher"
++  },
++  "macrinth.welcome.title": {
++    "message": "Willkommen bei Macrinth"
++  },
++  "macrinth.welcome.description": {
++    "message": "Bereit zum Spielen? Minecraft-Mods verwalten, entdecken und starten."
++  },
++  "macrinth.welcome.explore": {
++    "message": "Mods und Modpacks entdecken"
++  },
++  "macrinth.nav.library": {
++    "message": "Bibliothek"
++  },
++  "macrinth.nav.search": {
++    "message": "Inhalte suchen…"
    }
  }
 diff --git a/apps/app-frontend/src/locales/de-DE/index.json b/apps/app-frontend/src/locales/de-DE/index.json
-index 9a028cf..e26794f 100644
+index 9a028cf..6d9561c 100644
 --- a/apps/app-frontend/src/locales/de-DE/index.json
 +++ b/apps/app-frontend/src/locales/de-DE/index.json
-@@ -4837,5 +4837,32 @@
+@@ -4837,5 +4837,80 @@
    },
    "settings.sidebar.label.display": {
      "message": "Anzeige"
@@ -588,13 +1361,61 @@ index 9a028cf..e26794f 100644
 +  },
 +  "macrinth.app-version": {
 +    "message": "Macrinth {version}"
++  },
++  "macrinth.nav.mods": {
++    "message": "Mods entdecken"
++  },
++  "macrinth.nav.modpacks": {
++    "message": "Modpacks"
++  },
++  "macrinth.nav.resources": {
++    "message": "Ressourcenpakete"
++  },
++  "macrinth.nav.shaders": {
++    "message": "Shader"
++  },
++  "macrinth.nav.settings": {
++    "message": "Einstellungen"
++  },
++  "macrinth.sidebar.vulkan-auto": {
++    "message": "Automatisch"
++  },
++  "macrinth.sidebar.vulkan-off": {
++    "message": "Aus"
++  },
++  "macrinth.sidebar.vulkan-custom": {
++    "message": "Eigene Bibliothek"
++  },
++  "macrinth.sidebar.vulkan-description": {
++    "message": "Intel-Haswell-Kompatibilität · Prüfung beim Start"
++  },
++  "macrinth.sidebar.vulkan-scope": {
++    "message": "Standard für unterstützte Versionen. Instanz-Einstellungen haben Vorrang."
++  },
++  "macrinth.sidebar.vulkan-settings": {
++    "message": "Java & Speicher"
++  },
++  "macrinth.welcome.title": {
++    "message": "Willkommen bei Macrinth"
++  },
++  "macrinth.welcome.description": {
++    "message": "Bereit zum Spielen? Minecraft-Mods verwalten, entdecken und starten."
++  },
++  "macrinth.welcome.explore": {
++    "message": "Mods und Modpacks entdecken"
++  },
++  "macrinth.nav.library": {
++    "message": "Bibliothek"
++  },
++  "macrinth.nav.search": {
++    "message": "Inhalte suchen…"
    }
  }
 diff --git a/apps/app-frontend/src/locales/en-US/index.json b/apps/app-frontend/src/locales/en-US/index.json
-index d72b8ce..f83a12b 100644
+index d72b8ce..d740d10 100644
 --- a/apps/app-frontend/src/locales/en-US/index.json
 +++ b/apps/app-frontend/src/locales/en-US/index.json
-@@ -4837,5 +4837,32 @@
+@@ -4837,5 +4837,80 @@
    },
    "settings.sidebar.label.display": {
      "message": "Display"
@@ -625,6 +1446,54 @@ index d72b8ce..f83a12b 100644
 +  },
 +  "macrinth.app-version": {
 +    "message": "Macrinth {version}"
++  },
++  "macrinth.nav.mods": {
++    "message": "Browse mods"
++  },
++  "macrinth.nav.modpacks": {
++    "message": "Modpacks"
++  },
++  "macrinth.nav.resources": {
++    "message": "Resource packs"
++  },
++  "macrinth.nav.shaders": {
++    "message": "Shaders"
++  },
++  "macrinth.nav.settings": {
++    "message": "Settings"
++  },
++  "macrinth.sidebar.vulkan-auto": {
++    "message": "Automatic"
++  },
++  "macrinth.sidebar.vulkan-off": {
++    "message": "Off"
++  },
++  "macrinth.sidebar.vulkan-custom": {
++    "message": "Custom library"
++  },
++  "macrinth.sidebar.vulkan-description": {
++    "message": "Intel Haswell compatibility · hardware checked at launch"
++  },
++  "macrinth.sidebar.vulkan-scope": {
++    "message": "Default for supported versions. Instance overrides take priority."
++  },
++  "macrinth.sidebar.vulkan-settings": {
++    "message": "Java & memory settings"
++  },
++  "macrinth.welcome.title": {
++    "message": "Welcome to Macrinth"
++  },
++  "macrinth.welcome.description": {
++    "message": "Ready to start playing? Manage, discover and launch Minecraft mods."
++  },
++  "macrinth.welcome.explore": {
++    "message": "Discover mods and modpacks"
++  },
++  "macrinth.nav.library": {
++    "message": "Library"
++  },
++  "macrinth.nav.search": {
++    "message": "Search content…"
    }
  }
 diff --git a/apps/app/Info.plist b/apps/app/Info.plist
@@ -675,7 +1544,7 @@ index 1a5b0ed..b510055 100644
  
      launch_url
 diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
-index 1f1b670..3b40569 100644
+index 1f1b670..d2e55bd 100644
 --- a/apps/app/tauri.conf.json
 +++ b/apps/app/tauri.conf.json
 @@ -56,14 +56,14 @@
@@ -687,7 +1556,7 @@ index 1f1b670..3b40569 100644
 -	"mainBinaryName": "Modrinth App",
 -	"identifier": "ModrinthApp",
 +	"productName": "Macrinth",
-+	"version": "0.2.0",
++	"version": "0.3.0",
 +	"mainBinaryName": "Macrinth",
 +	"identifier": "MacrinthApp",
  	"plugins": {
@@ -1102,7 +1971,7 @@ index 2539d9b..b91af68 100644
          sandbox_session,
          sandbox::CommandInput {
 diff --git a/packages/assets/styles/variables.css b/packages/assets/styles/variables.css
-index 71b765f..60d186f 100644
+index 71b765f..31da979 100644
 --- a/packages/assets/styles/variables.css
 +++ b/packages/assets/styles/variables.css
 @@ -120,10 +120,10 @@ html {
@@ -1163,6 +2032,38 @@ index 71b765f..60d186f 100644
  }
  
  .dark-mode,
+@@ -211,13 +211,13 @@ html {
+ .oled-mode,
+ .dark,
+ :root[data-theme='dark'] {
+-	--surface-1: #16181c;
+-	--surface-1-5: #1a1c20;
+-	--surface-2: #1d1f23;
+-	--surface-2-5: #222429;
+-	--surface-3: #27292e;
+-	--surface-4: #34363c;
+-	--surface-5: #42444a;
++	--surface-1: #0b1528;
++	--surface-1-5: #0e1930;
++	--surface-2: #101d37;
++	--surface-2-5: #14243f;
++	--surface-3: #142440;
++	--surface-4: #1d3153;
++	--surface-5: #2c456b;
+ 	--color-red-50: #fff0f1;
+ 	--color-red-100: #ffe2e6;
+ 	--color-red-200: #ffcad3;
+@@ -293,8 +293,8 @@ html {
+ 	--color-gray-950: #303136;
+ 	--color-gray: var(--color-gray-500);
+ 	--color-text-primary: #ffffff;
+-	--color-text-default: #b0bac5;
+-	--color-text-tertiary: #96a2b0;
++	--color-text-default: #b6cbea;
++	--color-text-tertiary: #95afd7;
+ 	--color-bg: var(--surface-1);
+ 	--color-raised-bg: var(--surface-3);
+ 	--color-super-raised-bg: var(--surface-4);
 @@ -329,10 +329,10 @@ html {
  	--color-blue-stroke: #335a8e;
  	--color-purple-stroke: #6e518d;
@@ -1184,13 +2085,13 @@ index 71b765f..60d186f 100644
  	--shadow-card: rgba(0, 0, 0, 0.25) 0px 2px 4px 0px;
 -	--brand-gradient-bg: linear-gradient(0deg, rgba(14, 35, 19, 0.2) 0%, rgba(55, 137, 73, 0.1) 100%);
 -	--brand-gradient-strong-bg: linear-gradient(270deg, #09110d 10%, #131f17 100%);
-+	--brand-gradient-bg: linear-gradient(0deg, rgba(14, 26, 48, 0.2) 0%, rgba(55, 107, 197, 0.1) 100%);
-+	--brand-gradient-strong-bg: linear-gradient(270deg, #09111e 10%, #131f32 100%);
++	--brand-gradient-bg: linear-gradient(180deg, #13223d 0%, #0e1a31 100%);
++	--brand-gradient-strong-bg: linear-gradient(120deg, #15376e 0%, #14264a 100%);
  	--brand-gradient-button: rgba(255, 255, 255, 0.08);
 -	--brand-gradient-border: rgba(155, 255, 160, 0.08);
 -	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(24, 30, 31, 0), #171d1e 80%);
-+	--brand-gradient-border: rgba(155, 205, 255, 0.08);
-+	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(24, 30, 41, 0), #171d2e 80%);
++	--brand-gradient-border: rgba(119, 164, 232, 0.22);
++	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(14, 26, 49, 0), #0e1a31 80%);
  	--color-button-bg-selected: var(--color-brand-highlight);
  	--color-button-text-selected: var(--color-brand);
  	--color-gradient-button-bg: linear-gradient(180deg, #3a3d47 0%, #33363d 100%);

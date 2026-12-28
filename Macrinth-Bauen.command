@@ -3,9 +3,9 @@
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd -P)"
 ROOT="$HOME/Library/Application Support/MacrinthBuildTools/0.2"
-DEST="$HOME/Macrinth-source-0.2-Blue"
+DEST="$HOME/Macrinth-source-0.3-Navy"
 [[ "$(uname -s)" == Darwin && "$(uname -m)" == x86_64 ]] || { echo "Nur für Intel-macOS."; exit 1; }
-echo "MACRINTH 0.2 BLUE – lokaler Intel-Mac-Build"
+echo "MACRINTH 0.3 NAVY – lokaler Intel-Mac-Build"
 echo "Der Build benötigt Internet, mehrere GB Downloads, 30 GB freien Speicher und Zeit."
 echo "Es werden keine bestehenden Minecraft-Profile, Systemdateien, Treiber oder EFI geändert."
 echo "Kompilierwerkzeuge werden privat in deinem Benutzerordner eingerichtet."
@@ -109,7 +109,7 @@ if [[ ! -e "$DEST" ]]; then
   bash "$HERE/Vorbereiten-Quellcode.command" "$DEST"
 else
   [[ -d "$DEST/.git" ]] || { echo "Zielordner ist kein verifizierbarer Checkout."; exit 1; }
-  (cd "$DEST"; test "$(git rev-parse HEAD)" = 40db6f53103793ff08b8b725e09094a7091bba91; git apply --reverse --check "$HERE/macrinth-0.2.patch")
+  (cd "$DEST"; test "$(git rev-parse HEAD)" = 40db6f53103793ff08b8b725e09094a7091bba91; git apply --reverse --check "$HERE/macrinth-0.3.patch")
   printf 'a8f31d3a52ce1225a543caa72758ba0d938aee6a3cf675dc0b659fd379b34336  %s\n' "$DEST/packages/app-lib/src/launcher/vulkan-legacy/libMoltenVK.dylib" | shasum -a 256 -c
 fi
 bash "$HERE/Build-Mac.command" "$DEST"

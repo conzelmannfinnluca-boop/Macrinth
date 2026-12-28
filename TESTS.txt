@@ -37,3 +37,15 @@ Version 0.2 (2026-12-28):
   checked. Apple tools and actual local bootstrap not executed on macOS.
 - Java Gradle wrapper build attempted on Linux; download could not connect
   under the cloud network configuration. Java-agent build not verified.
+
+Version 0.3 Navy (2026-12-28):
+- All 34 changed source files exactly reproduced by patch against pinned base.
+- Full forced frontend production build using pnpm 12.11.2: 3/3 tasks PASS.
+- Seven Rust policy tests and three JS settings tests rerun: 10/10 PASS.
+- Navy stylesheet, title bar branding, functional route navigation/search,
+  home welcome and actual global Vulkan Legacy sidebar control compiled.
+- GitHub workflow YAML and all command scripts syntax checked.
+- The reference/AI design image is a mockup, not a live App screenshot.
+- Actual Intel-macOS binary, account login, hardware and layout runtime tests
+  still outstanding. Previous GitHub authorization capped at 0 EUR;
+  login attempt cancelled, no GitHub repository/run created.

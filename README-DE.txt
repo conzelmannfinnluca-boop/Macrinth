@@ -1,4 +1,4 @@
-MACRINTH 0.2 BLUE – INTEL-MAC ENTWICKLUNGSBUILD
+MACRINTH 0.3 NAVY – INTEL-MAC ENTWICKLUNGSBUILD
 ==============================================
 Inoffizieller, Modrinth-basierter Minecraft Launcher für Intel macOS.
 Upstream: https://github.com/modrinth/code, Tag v0.25.1
@@ -6,7 +6,21 @@ Fixierter Commit: 40db6f53103793ff08b8b725e09094a7091bba91
 Modrinth-Lizenzen und Urheberhinweise bleiben erhalten. Nicht offiziell
 mit Modrinth, Mojang oder Apple verbunden.
 
-WAS NEU IST
+WAS NEU IST – 0.3 NAVY
+- Richtige dunkelblaue Oberflächen, Karten und Sidebar nach der Designvorlage.
+- Eigene Macrinth-Wortmarke und M-Symbol auch im Titelbalken sowie auf Home.
+- Beschriftete, responsive Navigation mit direkten echten Mod-, Modpack-,
+  Ressourcenpaket- und Shader-Routen. Der obere Bereich bietet bei breiten
+  Fenstern Navigations-Tabs und funktionierende Inhaltssuche.
+- Welcome-Banner mit den tatsächlichen Funktionen Instanz erstellen und
+  importieren; existierende Bibliothek und bestehende Konten behalten.
+- Rechte Spalte: echte Vulkan-Legacy-Karte mit globaler Einstellung,
+  Zustandsanzeige und Link in Java & Speicher. Individuelle Modpack-
+  Einstellungen haben weiterhin Vorrang.
+- Die Designvorlage ist ein Mockup. Hier sind echte Launcher-Komponenten
+  angepasst, aber keine erfolgreiche native Mac-Ausführung nachgewiesen.
+
+WEITERE FUNKTIONEN
 - Vollständige Modrinth-Frontend-Struktur mit blauen Markenfarben.
 - Vulkan Legacy als eigener Schalter in Java & Speicher: global sowie
   in den benutzerdefinierten Java-Einstellungen eines Modpacks.
