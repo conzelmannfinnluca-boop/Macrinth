@@ -1,0 +1,25 @@
+
+running 7 tests
+test macrinth_vulkan_legacy::tests::backend_is_scoped_and_idempotent ... ok
+test macrinth_vulkan_legacy::tests::only_detected_haswell_with_intel_java ... ok
+test macrinth_vulkan_legacy::tests::non_mac_platform_noop ... ok
+test macrinth_vulkan_legacy::tests::preserve_explicit_overrides ... ok
+test macrinth_vulkan_legacy::tests::released_versions ... ok
+test macrinth_vulkan_legacy::tests::reject_symlink ... ok
+test macrinth_vulkan_legacy::tests::immutable_cache_and_idempotent_install ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+macOS Intel target: Rust metadata compilation of integration module passed. No full Tauri app build or physical launcher test.
+Clean upstream patch apply and exact source comparison passed.
+
+Blue Edition: clean upstream patch application and exact blob comparison passed.
+Static CSS theme token and WCAG button contrast checks:
+dark: primary #4f9cff, text #000000, button contrast 7.53:1 — PASS
+light: primary #1f68c0, text #ffffff, button contrast 5.53:1 — PASS
+oled: primary #4f9cff, text #000000, button contrast 7.53:1 — PASS
+retro: primary #6aa9ff, text #000000, button contrast 8.73:1 — PASS
+No actual browser/UI or macOS app build test: Chromium executable unavailable.
+
+Full desktop frontend production build passed on Linux: i18n coverage, API client TypeScript declarations, vue-tsc, Vite, 3/3 Turbo tasks successful. Upstream compatibility warnings for BigInt in generated event code and Ace eval remain. Native Tauri executable not yet built.

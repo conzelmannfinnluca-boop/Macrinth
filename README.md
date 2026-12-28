@@ -1,0 +1,48 @@
+# Macrinth
+
+Ein inoffizieller Modrinth-basierter Minecraft Launcher für Intel-macOS,
+insbesondere ältere Macs bzw. Intel-Haswell-Systeme mit der passenden
+Grafikbeschleunigung. Die Blue/Navy-Oberfläche kombiniert die bekannte
+Modrinth-Struktur mit Macrinth-Branding und einer optionalen,
+experimentellen Vulkan-Legacy-Kompatibilitätsbibliothek.
+
+## Entwicklungsstände
+
+| Version | Schwerpunkt | Status |
+| --- | --- | --- |
+| 0.1 Blue | Basis-Fork, automatische Vulkan-Legacy-Unterstützung, blaue Oberfläche | BuildKit |
+| 0.2 Blue | Vulkan-Schalter, lokaler Ein-Klick-Bauassistent, Intel-Build-Workflow | BuildKit |
+| 0.3 Navy | Navy-Design, beschriftete Navigation, Suche und Vulkan-Karte | BuildKit |
+
+**Noch keine native, getestete Macrinth.app veröffentlicht.** Die archivierten
+ZIP-Dateien enthalten gepinnte Quellcode-Patches und Build-Skripte, keine
+Minecraft-Spieldateien und keinen Nachweis eines vollständigen App-Starts.
+
+Die eigentliche Vulkan-Legacy-Bibliothek wurde separat auf Intel HD 4600 mit
+Minecraft 26.4 getestet. Die automatische Launcher-Integration benötigt
+noch einen Live-Test. Bei älteren oder nicht unterstützten Minecraft-
+Versionen wird die Grafikbibliothek nicht automatisch aktiviert.
+
+## Mac-Build
+
+Für 0.3 Navy: ZIP entpacken und `Macrinth-Bauen.command` auf einem Intel-Mac
+ausführen. Der Assistent lädt gepinnte Buildwerkzeuge, prüft die Hashes,
+baut den echten Launcher und prüft die Architektur, bevor er ihn im
+Benutzer-Programme-Ordner bereitstellt. Internet und mindestens 30 GB
+freier Speicher erforderlich. Kein Homebrew nötig; Apple Command Line Tools
+werden bei Bedarf durch Apple installiert. Bestehende Launcher bleiben unverändert.
+
+Der manuelle GitHub-Actions-Workflow ist vorbereitet. Private macOS-Runner
+nur nutzen, wenn ein sicherer Kostenrahmen von 0 € verifiziert ist.
+
+## Quellen und Lizenz
+
+Basierend auf Modrinth v0.25.1 (Commit
+40db6f53103793ff08b8b725e09094a7091bba91):
+https://github.com/modrinth/code
+
+Die App und das App-Frontend stehen unter GPL-3.0-only; die jeweiligen
+Upstream-Lizenzhinweise gelten weiter. Vulkan Legacy verwendet unverändert
+die experimentelle Apache-2.0-lizenzierte Bibliothek von
+https://github.com/kuymcc/MoltenVK/releases/tag/v1.4.2-rc1-oclp1 .
+Macrinth ist weder ein offizielles Modrinth- noch ein Mojang- oder Apple-Produkt.

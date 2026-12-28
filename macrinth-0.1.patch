@@ -1,0 +1,869 @@
+diff --git a/apps/app-frontend/index.html b/apps/app-frontend/index.html
+index e5e4044..bf93bd1 100644
+--- a/apps/app-frontend/index.html
++++ b/apps/app-frontend/index.html
+@@ -4,7 +4,7 @@
+ 		<meta charset="UTF-8" />
+ 		<link rel="icon" type="image/svg+xml" href="/vite.svg" />
+ 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+-		<title>Modrinth App</title>
++		<title>Macrinth</title>
+ 
+ 		<link rel="stylesheet" href="/src/assets/stylesheets/global.css" />
+ 	</head>
+diff --git a/apps/app-frontend/src/assets/icons/add-project.svg b/apps/app-frontend/src/assets/icons/add-project.svg
+index 8a16653..64eafe3 100644
+--- a/apps/app-frontend/src/assets/icons/add-project.svg
++++ b/apps/app-frontend/src/assets/icons/add-project.svg
+@@ -54,9 +54,9 @@
+   <path
+     d="M611.24859,134.63412l0,121.9635a3.35314,3.35314,0,0,1-3.34931,3.34931l-177.42131,0a3.35315,3.35315,0,0,1-3.34932-3.34931l0-121.96349a3.35315,3.35315,0,0,1,3.34931-3.34932l177.42132,0A3.35314,3.35314,0,0,1,611.24859,134.63412Z"
+     transform="translate(-206.78683 -123.98286)" fill="#fff"/>
+-  <rect x="239.88445" y="26.65652" width="145.03469" height="2.99359" fill="var(--color-green)"/>
+-  <rect x="239.88446" y="36.13622" width="145.03469" height="2.99359" fill="var(--color-green)"/>
+-  <rect x="239.88446" y="45.61595" width="145.03469" height="2.99359" fill="var(--color-green)"/>
++  <rect x="239.88445" y="26.65652" width="145.03469" height="2.99359" fill="var(--color-brand)"/>
++  <rect x="239.88446" y="36.13622" width="145.03469" height="2.99359" fill="var(--color-brand)"/>
++  <rect x="239.88446" y="45.61595" width="145.03469" height="2.99359" fill="var(--color-brand)"/>
+   <rect x="239.88445" y="60.65652" width="145.03469" height="2.99359" fill="#e4e4e4"/>
+   <rect x="239.88446" y="70.13622" width="145.03469" height="2.99359" fill="#e4e4e4"/>
+   <rect x="239.88446" y="79.61595" width="145.03469" height="2.99359" fill="#e4e4e4"/>
+@@ -76,11 +76,11 @@
+   <rect x="31.35118" y="395.65193" width="80.56365" height="2.99359" fill="#e4e4e4"/>
+   <rect x="31.35118" y="405.13166" width="80.56365" height="2.99359" fill="#e4e4e4"/>
+   <rect x="265.49334" y="406.87051" width="33.83702" height="32.66539"
+-        transform="translate(-340.4299 6.37959) rotate(-21.14419)" fill="var(--color-green)"/>
++        transform="translate(-340.4299 6.37959) rotate(-21.14419)" fill="var(--color-brand)"/>
+   <path
+     d="M264.87305,443.42761l-12.765-33.00522,34.15574-13.21007,12.7649,33.00522ZM253.40563,410.996l12.04124,31.13391,32.28419-12.486L285.68994,398.51Z"
+     transform="translate(-206.78683 -123.98286)" fill="#3f3d56"/>
+-  <circle cx="196.79436" cy="234.46291" r="37.2593" fill="var(--color-green)"/>
++  <circle cx="196.79436" cy="234.46291" r="37.2593" fill="var(--color-brand)"/>
+   <path
+     d="M383.80161,355.128a3.318,3.318,0,0,0,0,6.63591h12.41978a4.04654,4.04654,0,0,1,4.04206,4.04188v12.41987a3.31778,3.31778,0,0,0,6.63555,0V365.80574a4.04654,4.04654,0,0,1,4.04206-4.04188h12.41978a3.318,3.318,0,0,0,0-6.63591H410.94106a4.04654,4.04654,0,0,1-4.04206-4.04188V338.6662a3.31778,3.31778,0,0,0-6.63555,0v12.41987a4.04654,4.04654,0,0,1-4.04206,4.04188Z"
+     transform="translate(-206.78683 -123.98286)" fill="#fff"/>
+@@ -99,14 +99,14 @@
+     transform="translate(-206.78683 -123.98286)" fill="#ffb6b6"/>
+   <path
+     d="M774.8895,473.0686l-26.656-3.88786a5.33371,5.33371,0,0,1-4.3383-6.81242l7.72875-25.72033a14.81269,14.81269,0,0,1,29.30245,4.36158l.06651,26.76956a5.33371,5.33371,0,0,1-6.1034,5.28947Z"
+-    transform="translate(-206.78683 -123.98286)" fill="var(--color-green)"/>
++    transform="translate(-206.78683 -123.98286)" fill="var(--color-brand)"/>
+   <path
+     d="M759.35048,545.34361l-8.47093,7.83831.63262,41.1511s-7.16454,60.09366-7.81773,62.05324-3.28653,73.8107-3.28653,73.8107,13.717,6.53192,26.12768,2.61277c0,0,12.41065-58.78728,12.41065-75.77028L793.31646,597.599l16.35038,68.58516s7.16454,45.07025,9.7773,60.09367,2.61277,16.983,2.61277,16.983,20.90215,5.87873,26.12768,0c0,0-2.61276-77.07666-4.57234-84.915l-4.57234-93.40647Z"
+     transform="translate(-206.78683 -123.98286)" fill="#2f2e41"/>
+   <circle cx="590.77537" cy="254.47018" r="21.55534" fill="#ffb9b9"/>
+   <path
+     d="M821.85259,412.04366l32.21073,13.76581-13.717,75.77027s.67376,39.19153,2.61277,69.89155c1.60787,25.45724-96.67243,0-93.40647-21.55533s16.32981-47.683,16.32981-47.683,3.266-28.74045-3.91916-41.8043-2.61276-28.08725-2.61276-28.08725l28.752-19.0503S788.1115,413.39882,821.85259,412.04366Z"
+-    transform="translate(-206.78683 -123.98286)" fill="var(--color-green)"/>
++    transform="translate(-206.78683 -123.98286)" fill="var(--color-brand)"/>
+   <path
+     d="M792.26647,364.34856a86.18834,86.18834,0,0,1,9.65858-.95759,14.54246,14.54246,0,0,1,6.90385.925c3.1936,1.52092,4.98294,4.959,6.15441,8.29665s2.00239,6.9045,4.17558,9.69549c3.61584-3.7743,4.33844-9.38553,4.87677-14.58457.37867-3.65681.71427-7.556-.97655-10.82051a17.10477,17.10477,0,0,0-4.50007-5.02612c-8.30838-6.91509-18.8606-12.35631-29.558-10.80315l-.25029,1.65157a29.49565,29.49565,0,0,0-5.45665.34292l.38221,4.09748-5.68218.36044-.218,4.27037-5.74645.19921a6.65809,6.65809,0,0,0,2.00451,4.32889,8.09425,8.09425,0,0,1-2.95152,1.33316c.95822,3.70948,1.88845,7.42745,2.87836,11.12859.72926,2.72642.599,5.13533,3.52339,3.80477,2.22661-1.0131,3.73313-4.23472,5.98422-5.56577A24.65479,24.65479,0,0,1,792.26647,364.34856Z"
+     transform="translate(-206.78683 -123.98286)" fill="#2f2e41"/>
+@@ -115,7 +115,7 @@
+     transform="translate(-206.78683 -123.98286)" fill="#ffb6b6"/>
+   <path
+     d="M864.58107,468.85559l-26.89985,1.43412a5.3337,5.3337,0,0,1-5.59415-5.82541l2.5158-26.73835a14.81269,14.81269,0,0,1,29.58775-1.49049l5.3335,26.23294a5.3337,5.3337,0,0,1-4.94305,6.38719Z"
+-    transform="translate(-206.78683 -123.98286)" fill="var(--color-green)"/>
++    transform="translate(-206.78683 -123.98286)" fill="var(--color-brand)"/>
+   <path d="M992.21317,775.6237h-381a1,1,0,0,1,0-2h381a1,1,0,0,1,0,2Z"
+         transform="translate(-206.78683 -123.98286)" fill="#cacaca"/>
+ </svg>
+diff --git a/apps/app-frontend/src/assets/icons/new-instance.svg b/apps/app-frontend/src/assets/icons/new-instance.svg
+index b526f23..33df522 100644
+--- a/apps/app-frontend/src/assets/icons/new-instance.svg
++++ b/apps/app-frontend/src/assets/icons/new-instance.svg
+@@ -65,7 +65,7 @@
+         transform="translate(-137.61687 -129.0053)" fill="#e6e6e6"/>
+   <g id="b3812a0d-69b2-4ac3-87c4-e066c2de2dfd" data-name="Group 41">
+     <circle id="fb0bff05-a63a-421c-8737-de050f830f30" data-name="Ellipse 220" cx="230.14466"
+-            cy="192.37305" r="55.409" fill="var(--color-green)"/>
++            cy="192.37305" r="55.409" fill="var(--color-brand)"/>
+     <path id="f9b355f0-5797-4243-8ae5-6fe77774d21b-818" data-name="Path 1106"
+           d="M390.77053,316.72537h-18.839v-18.839a4.433,4.433,0,0,0-4.433-4.433h0a4.433,4.433,0,0,0-4.433,4.433v18.839h-18.839a4.433,4.433,0,0,0-4.433,4.433v0h0a4.433,4.433,0,0,0,4.433,4.433h18.839v18.839a4.433,4.433,0,0,0,4.433,4.433h0a4.433,4.433,0,0,0,4.433-4.433V325.59137h18.839a4.433,4.433,0,0,0,4.433-4.433v0h0a4.433,4.433,0,0,0-4.433-4.433h0Z"
+           transform="translate(-137.61687 -129.0053)" fill="#fff"/>
+@@ -110,22 +110,22 @@
+     d="M307.92339,259.0595H186.61687V167.52189H307.92339ZM188.848,256.82835H305.69224V169.753H188.848Z"
+     transform="translate(-137.61687 -129.0053)" fill="#e6e6e6"/>
+   <rect id="e724a003-6a25-4c83-be10-32efc1fd30bf" data-name="Rectangle 342" x="64.99958"
+-        y="63.44755" width="89.30624" height="5.95382" fill="var(--color-green)"/>
++        y="63.44755" width="89.30624" height="5.95382" fill="var(--color-brand)"/>
+   <rect id="f16e8690-23eb-4802-9b18-78b8e9972275" data-name="Rectangle 343" x="64.99958"
+-        y="81.30785" width="89.30624" height="5.95382" fill="var(--color-green)"/>
++        y="81.30785" width="89.30624" height="5.95382" fill="var(--color-brand)"/>
+   <rect id="ea05cbc1-1ae7-4cbc-994d-a1c0c2d5941e" data-name="Rectangle 344" x="64.99958"
+-        y="99.16937" width="89.30624" height="5.95382" fill="var(--color-green)"/>
++        y="99.16937" width="89.30624" height="5.95382" fill="var(--color-brand)"/>
+   <path d="M622.73338,498.69378H437.61687V359.0053H622.73338Z"
+         transform="translate(-137.61687 -129.0053)" fill="#fff"/>
+   <path
+     d="M622.73338,498.69378H437.61687V359.0053H622.73338ZM441.02166,495.289H619.3286V362.41009H441.02166Z"
+     transform="translate(-137.61687 -129.0053)" fill="#e6e6e6"/>
+   <rect id="ac8b6f6a-33b0-4e01-bc67-8452ca74a9e6" data-name="Rectangle 342" x="324.41573"
+-        y="268.04521" width="136.28335" height="9.08567" fill="var(--color-green)"/>
++        y="268.04521" width="136.28335" height="9.08567" fill="var(--color-brand)"/>
+   <rect id="e4f43daa-ee47-4f01-aaaf-288902bf6f27" data-name="Rectangle 343" x="324.41573"
+-        y="295.30043" width="136.28335" height="9.08567" fill="var(--color-green)"/>
++        y="295.30043" width="136.28335" height="9.08567" fill="var(--color-brand)"/>
+   <rect id="b40e1bee-dfb3-4798-af30-e469c9a00d65" data-name="Rectangle 344" x="324.41573"
+-        y="322.55752" width="136.28335" height="9.08567" fill="var(--color-green)"/>
++        y="322.55752" width="136.28335" height="9.08567" fill="var(--color-brand)"/>
+   <path
+     d="M1061.19244,770.9947h-480.294a1.19069,1.19069,0,0,1,0-2.38137h480.294a1.19068,1.19068,0,1,1,0,2.38137Z"
+     transform="translate(-137.61687 -129.0053)" fill="#cacaca"/>
+diff --git a/apps/app-frontend/src/components/ui/SplashScreen.vue b/apps/app-frontend/src/components/ui/SplashScreen.vue
+index 28de976..b0b24a4 100644
+--- a/apps/app-frontend/src/components/ui/SplashScreen.vue
++++ b/apps/app-frontend/src/components/ui/SplashScreen.vue
+@@ -2,71 +2,14 @@
+ 	<Transition name="splash-fade" @after-leave="onAfterLeave">
+ 		<div v-if="!doneLoading" class="splash-screen" :class="`${theme.active}-mode`">
+ 			<div class="app-logo-wrapper" data-tauri-drag-region>
+-				<svg
+-					class="app-logo"
+-					viewBox="0 0 1215 175"
+-					xml:space="preserve"
+-					style="
+-						fill-rule: evenodd;
+-						clip-rule: evenodd;
+-						stroke-linejoin: round;
+-						stroke-miterlimit: 2;
+-					"
+-					color="var(--color-contrast)"
+-				>
+-					<g transform="matrix(1,0,0,1,-3395.45,-1175)">
+-						<g transform="matrix(0.632704,0,0,0.161619,3395.45,1175)">
+-							<rect
+-								id="modrinth-app-logo"
+-								x="0"
+-								y="0"
+-								width="1920"
+-								height="1080"
+-								style="fill: none"
+-							/>
+-							<g id="modrinth-app-logo1">
+-								<g transform="matrix(1.26353,0,0,3.23025,-514.757,-837.171)">
+-									<g transform="matrix(1.25087,0,0,1.91545,-240.84,-608.008)">
+-										<g transform="matrix(0.273005,0,0,0.273005,523.782,459.389)">
+-											<path
+-												d="M1053.02,205.51C1088.61,205.51 1117.29,215.61 1138,236.32C1158.72,257.57 1169.34,288.37 1169.34,329.8L1169.34,492.33L1102.94,492.33L1102.94,338.3C1102.94,313.34 1097.64,294.75 1086.48,282C1075.33,269.78 1059.93,263.4 1039.21,263.4C1016.91,263.4 998.84,270.85 985.56,285.19C972.29,300.06 965.38,321.3 965.38,348.39L965.38,492.33L898.98,492.33L898.98,338.3C898.98,313.34 893.68,294.75 882.52,282C871.37,269.78 855.96,263.4 835.25,263.4C812.41,263.4 794.88,270.85 781.6,285.19C768.33,299.53 761.42,320.77 761.42,348.39L761.42,492.33L695.02,492.33L695.02,208.7L758.23,208.7L758.23,244.82C768.86,232.07 782.13,222.52 798.07,215.61C814,208.71 831.53,205.51 851.18,205.51C872.43,205.51 891.55,209.23 908.02,217.2C924.48,225.7 937.23,237.38 946.79,252.79C958.48,237.91 973.35,226.23 991.94,217.73C1010.53,209.76 1030.71,205.51 1053.02,205.51ZM1382.86,496.05C1354.18,496.05 1328.16,489.68 1305.32,477.46C1282.84,465.588 1264.22,447.523 1251.67,425.41C1238.39,403.63 1232.02,378.67 1232.02,350.51C1232.02,322.37 1238.39,297.41 1251.67,275.63C1264.39,253.783 1282.98,235.93 1305.32,224.1C1328.16,211.89 1354.18,205.51 1382.86,205.51C1412.08,205.51 1438.1,211.89 1460.94,224.11C1483.78,236.32 1501.84,253.85 1515.12,275.63C1527.87,297.4 1534.24,322.37 1534.24,350.52C1534.24,378.67 1527.87,403.63 1515.12,425.41C1501.84,447.71 1483.78,465.24 1460.94,477.46C1438.1,489.68 1412.08,496.06 1382.86,496.06L1382.86,496.05ZM1382.86,439.22C1407.3,439.22 1427.48,431.25 1443.41,414.79C1459.35,398.32 1467.31,377.07 1467.31,350.52C1467.31,323.96 1459.35,302.72 1443.41,286.25C1427.48,269.78 1407.3,261.82 1382.86,261.82C1358.43,261.82 1338.25,269.78 1322.84,286.25C1306.91,302.71 1298.94,323.96 1298.94,350.52C1298.94,377.07 1306.91,398.32 1322.84,414.79C1338.24,431.25 1358.44,439.22 1382.86,439.22ZM1874.18,98.22L1874.18,492.33L1810.44,492.33L1810.44,455.68C1799.56,468.819 1785.73,479.196 1770.07,485.96C1753.61,492.86 1736.07,496.06 1716.42,496.06C1689.34,496.06 1664.9,490.21 1643.12,477.99C1621.35,465.78 1603.82,448.78 1591.6,426.47C1579.39,404.69 1573.01,379.2 1573.01,350.52C1573.01,321.84 1579.39,296.34 1591.61,274.56C1603.82,252.79 1621.35,235.79 1643.13,223.57C1664.9,211.36 1689.33,205.51 1716.43,205.51C1735.02,205.51 1752.54,208.71 1767.95,215.07C1783.28,221.396 1796.92,231.222 1807.78,243.76L1807.78,98.22L1874.18,98.22ZM1724.39,439.22C1740.33,439.22 1754.67,435.5 1767.42,428.06C1780.16,421.16 1790.25,410.54 1797.69,397.26C1805.13,383.98 1808.84,368.05 1808.84,350.52C1808.84,332.99 1805.13,317.06 1797.69,303.78C1790.25,290.5 1780.16,279.88 1767.42,272.44C1754.67,265.54 1740.32,261.82 1724.39,261.82C1708.46,261.82 1694.12,265.53 1681.37,272.44C1668.62,279.87 1658.53,290.5 1651.09,303.78C1643.66,317.06 1639.94,332.98 1639.94,350.52C1639.94,368.05 1643.66,383.98 1651.09,397.26C1658.53,410.54 1668.62,421.16 1681.37,428.06C1694.12,435.5 1708.46,439.22 1724.39,439.22ZM2022.9,250.13C2042.02,220.39 2075.48,205.51 2123.82,205.51L2123.82,268.72C2118.75,267.715 2113.59,267.18 2108.42,267.12C2082.39,267.12 2062.2,274.56 2047.86,289.44C2033.52,304.84 2026.08,326.62 2026.08,354.77L2026.08,492.33L1959.69,492.33L1959.69,208.7L2022.89,208.7L2022.89,250.13L2022.9,250.13ZM2178.52,208.7L2244.92,208.7L2244.92,492.33L2178.52,492.33L2178.52,208.7ZM2211.99,161.96C2199.77,161.96 2189.68,158.24 2181.71,150.28C2173.8,143.08 2169.35,132.817 2169.5,122.12C2169.5,110.97 2173.75,101.41 2181.71,93.44C2189.68,86.01 2199.77,82.29 2211.99,82.29C2224.2,82.29 2234.29,86.01 2242.26,92.91C2250.23,100.35 2254.48,109.38 2254.48,120.53C2254.48,132.22 2250.76,141.78 2242.79,149.74C2234.83,157.71 2224.2,161.96 2211.99,161.96ZM2491.37,205.51C2526.96,205.51 2555.64,216.14 2577.42,236.85C2599.2,257.57 2609.82,288.9 2609.82,329.8L2609.82,492.33L2543.42,492.33L2543.42,338.3C2543.42,313.34 2537.58,294.75 2525.9,282C2514.21,269.78 2497.75,263.4 2475.97,263.4C2451.54,263.4 2432.42,270.85 2418.07,285.19C2403.73,300.06 2396.83,321.3 2396.83,348.92L2396.83,492.33L2330.43,492.33L2330.43,208.7L2393.64,208.7L2393.64,245.35C2404.8,232.07 2418.61,222.51 2435.07,215.61C2451.54,208.71 2470.66,205.51 2491.37,205.51ZM2863.18,476.93C2854.87,483.572 2845.29,488.451 2835.03,491.27C2823.44,494.492 2811.46,496.101 2799.43,496.05C2768.1,496.05 2744.2,488.08 2727.2,471.62C2710.2,455.15 2701.7,431.78 2701.7,400.45L2701.7,263.94L2654.97,263.94L2654.97,210.83L2701.71,210.83L2701.71,146.03L2768.11,146.03L2768.11,210.83L2844.06,210.83L2844.06,263.94L2768.1,263.94L2768.1,398.85C2768.1,412.66 2771.29,423.28 2778.2,430.19C2785.1,437.63 2794.66,441.34 2807.4,441.34C2822.28,441.34 2834.5,437.63 2844.59,429.66L2863.18,476.93ZM3077.23,205.51C3112.82,205.51 3141.5,216.14 3163.28,236.85C3185.05,257.57 3195.68,288.9 3195.68,329.8L3195.68,492.33L3129.28,492.33L3129.28,338.3C3129.28,313.34 3123.44,294.75 3111.75,282C3100.07,269.78 3083.6,263.4 3061.83,263.4C3037.39,263.4 3018.27,270.85 3003.93,285.19C2989.59,300.06 2982.69,321.3 2982.69,348.92L2982.69,492.33L2916.29,492.33L2916.29,98.23L2982.69,98.23L2982.69,241.63C2993.84,229.95 3007.12,220.92 3023.59,214.54C3039.52,208.7 3057.58,205.51 3077.23,205.51Z"
+-												style="fill: currentColor; fill-rule: nonzero"
+-											/>
+-										</g>
+-										<g transform="matrix(0.273005,0,0,0.273005,523.782,459.389)">
+-											<path
+-												d="M29,424.4L217.2,311.45L200.05,265.97L253.8,210.76L321.73,196.12L341.4,220.33L310.08,252.05L282.78,260.65L263.26,280.7L272.82,307.3L292.22,327.9L319.58,320.62L339.05,299.24L381.56,285.77L394.23,314.27L350.36,368.05L276.86,391.32L243.89,354.62L55.06,467.94C46.1,456.41 35.67,440.08 29,424.4ZM572.03,194.15L422.53,234.47C430.77,256.39 433.48,269.27 435.76,283.47L584.99,243.21C582.61,227.27 578.34,211.04 572.03,194.15Z"
+-												style="fill: var(--color-brand)"
+-											/>
+-											<path
+-												d="M51.28,316.13C61.87,441.13 166.82,539.43 294.55,539.43C391.06,539.43 474.57,483.31 514.18,401.97L562.79,418.8C516.01,520.14 413.44,590.55 294.55,590.55C138.6,590.55 10.71,469.38 0,316.13L51.28,316.13ZM0.78,265.24C15.86,116.36 141.73,0 294.56,0C457.53,0 589.84,132.31 589.84,295.28C589.84,321.42 586.44,346.77 580.04,370.91L531.56,354.13C536.324,334.876 538.725,315.114 538.71,295.28C538.71,160.53 429.31,51.13 294.56,51.13C169.98,51.13 67.07,144.63 52.24,265.24L0.78,265.24Z"
+-												style="fill: var(--color-brand)"
+-											/>
+-											<path
+-												d="M293.77,153.17C215.28,153.24 151.57,217 151.57,295.51C151.57,374.07 215.36,437.85 293.92,437.85C297.9,437.85 301.85,437.69 305.75,437.36L319.97,487.12C311.335,488.282 302.632,488.864 293.92,488.86C187.2,488.86 100.56,402.22 100.56,295.51C100.56,188.79 187.2,102.16 293.92,102.16C296.56,102.16 299.2,102.21 301.82,102.32L293.77,153.17ZM351.97,111.04C430.36,135.71 487.27,209.02 487.27,295.51C487.27,375.58 438.5,444.34 369.07,473.69L354.9,424.14C402.98,401.29 436.26,352.25 436.26,295.51C436.26,234.52 397.82,182.44 343.87,162.19L351.97,111.04Z"
+-												style="fill: var(--color-brand)"
+-											/>
+-										</g>
+-									</g>
+-									<g transform="matrix(1.25498,0,0,1.92174,1126.78,-2077.58)">
+-										<path
+-											d="M411.597,1355.36L411.597,1339.8L410.589,1336.49L410.589,1309.28C410.589,1304 409.005,1299.89 405.837,1296.96C402.669,1294.04 397.869,1292.57 391.437,1292.57C387.117,1292.57 382.869,1293.24 378.693,1294.59C374.517,1295.93 370.989,1297.8 368.109,1300.2L361.053,1287.1C365.181,1283.93 370.101,1281.56 375.813,1279.97C381.525,1278.39 387.453,1277.6 393.597,1277.6C404.733,1277.6 413.349,1280.26 419.445,1285.59C425.541,1290.91 428.589,1299.15 428.589,1310.28L428.589,1355.36L411.597,1355.36ZM387.405,1356.36C381.645,1356.36 376.605,1355.38 372.285,1353.41C367.965,1351.44 364.629,1348.71 362.277,1345.2C359.925,1341.7 358.749,1337.74 358.749,1333.32C358.749,1329 359.781,1325.12 361.845,1321.66C363.909,1318.2 367.293,1315.47 371.997,1313.45C376.701,1311.43 382.941,1310.43 390.717,1310.43L413.037,1310.43L413.037,1322.38L392.013,1322.38C385.869,1322.38 381.741,1323.36 379.629,1325.33C377.517,1327.3 376.461,1329.72 376.461,1332.6C376.461,1335.87 377.757,1338.46 380.349,1340.38C382.941,1342.3 386.541,1343.26 391.149,1343.26C395.565,1343.26 399.525,1342.25 403.029,1340.24C406.533,1338.22 409.053,1335.24 410.589,1331.31L413.613,1342.11C411.885,1346.62 408.789,1350.12 404.325,1352.62C399.861,1355.12 394.221,1356.36 387.405,1356.36Z"
+-											style="fill: var(--color-brand); fill-rule: nonzero"
+-										/>
+-										<path
+-											d="M494.253,1356.36C488.013,1356.36 482.325,1354.92 477.189,1352.04C472.053,1349.16 467.973,1344.82 464.949,1339.01C461.925,1333.2 460.413,1325.84 460.413,1316.91C460.413,1307.88 461.877,1300.49 464.805,1294.73C467.733,1288.97 471.741,1284.67 476.829,1281.84C481.917,1279.01 487.725,1277.6 494.253,1277.6C501.837,1277.6 508.533,1279.23 514.341,1282.49C520.149,1285.76 524.757,1290.32 528.165,1296.17C531.573,1302.03 533.277,1308.94 533.277,1316.91C533.277,1324.88 531.573,1331.81 528.165,1337.71C524.757,1343.62 520.149,1348.2 514.341,1351.47C508.533,1354.73 501.837,1356.36 494.253,1356.36ZM451.629,1383.29L451.629,1278.46L468.765,1278.46L468.765,1296.6L468.189,1317.05L469.629,1337.5L469.629,1383.29L451.629,1383.29ZM492.237,1340.95C496.557,1340.95 500.421,1340 503.829,1338.08C507.237,1336.15 509.949,1333.37 511.965,1329.72C513.981,1326.08 514.989,1321.8 514.989,1316.91C514.989,1311.91 513.981,1307.62 511.965,1304.02C509.949,1300.42 507.237,1297.66 503.829,1295.74C500.421,1293.82 496.557,1292.86 492.237,1292.86C487.917,1292.86 484.029,1293.82 480.573,1295.74C477.117,1297.66 474.381,1300.42 472.365,1304.02C470.349,1307.62 469.341,1311.91 469.341,1316.91C469.341,1321.8 470.349,1326.08 472.365,1329.72C474.381,1333.37 477.117,1336.15 480.573,1338.08C484.029,1340 487.917,1340.95 492.237,1340.95Z"
+-											style="fill: var(--color-brand); fill-rule: nonzero"
+-										/>
+-										<path
+-											d="M593.037,1356.36C586.797,1356.36 581.109,1354.92 575.973,1352.04C570.837,1349.16 566.757,1344.82 563.733,1339.01C560.709,1333.2 559.197,1325.84 559.197,1316.91C559.197,1307.88 560.661,1300.49 563.589,1294.73C566.517,1288.97 570.525,1284.67 575.613,1281.84C580.701,1279.01 586.509,1277.6 593.037,1277.6C600.621,1277.6 607.317,1279.23 613.125,1282.49C618.933,1285.76 623.541,1290.32 626.949,1296.17C630.357,1302.03 632.061,1308.94 632.061,1316.91C632.061,1324.88 630.357,1331.81 626.949,1337.71C623.541,1343.62 618.933,1348.2 613.125,1351.47C607.317,1354.73 600.621,1356.36 593.037,1356.36ZM550.413,1383.29L550.413,1278.46L567.549,1278.46L567.549,1296.6L566.973,1317.05L568.413,1337.5L568.413,1383.29L550.413,1383.29ZM591.021,1340.95C595.341,1340.95 599.205,1340 602.613,1338.08C606.021,1336.15 608.733,1333.37 610.749,1329.72C612.765,1326.08 613.773,1321.8 613.773,1316.91C613.773,1311.91 612.765,1307.62 610.749,1304.02C608.733,1300.42 606.021,1297.66 602.613,1295.74C599.205,1293.82 595.341,1292.86 591.021,1292.86C586.701,1292.86 582.813,1293.82 579.357,1295.74C575.901,1297.66 573.165,1300.42 571.149,1304.02C569.133,1307.62 568.125,1311.91 568.125,1316.91C568.125,1321.8 569.133,1326.08 571.149,1329.72C573.165,1333.37 575.901,1336.15 579.357,1338.08C582.813,1340 586.701,1340.95 591.021,1340.95Z"
+-											style="fill: var(--color-brand); fill-rule: nonzero"
+-										/>
+-									</g>
+-								</g>
+-							</g>
+-						</g>
+-					</g>
+-				</svg>
++				<div class="app-logo" aria-label="Macrinth">
++					<span class="macrinth-symbol" aria-hidden="true">
++						<svg width="36" height="36" viewBox="0 0 36 36" fill="none">
++							<path d="M5 29V8L18 21L31 8V29" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
++						</svg>
++					</span>
++					<span>Macrinth</span>
++				</div>
+ 				<ProgressBar class="loading-bar" :progress="progress" />
+ 				<span v-if="message" class="text-secondary">{{ message }}</span>
+ 			</div>
+@@ -204,8 +147,18 @@ useAppEvent('loading', (e) => {
+ }
+ 
+ .app-logo {
++	display: flex;
++	align-items: center;
++	gap: 0.6rem;
+ 	height: 2.25rem;
+ 	width: fit-content;
++	font-size: 2rem;
++	font-weight: 700;
++	letter-spacing: -0.035em;
++}
++.macrinth-symbol {
++	color: var(--color-brand);
++	display: flex;
+ }
+ 
+ .loading-bar {
+diff --git a/apps/app-frontend/src/components/ui/download-manager/download-manager-bar.vue b/apps/app-frontend/src/components/ui/download-manager/download-manager-bar.vue
+index cf71730..f55f297 100644
+--- a/apps/app-frontend/src/components/ui/download-manager/download-manager-bar.vue
++++ b/apps/app-frontend/src/components/ui/download-manager/download-manager-bar.vue
+@@ -51,7 +51,7 @@ const appearance = computed(() => {
+ 		return {
+ 			icon: 'complete',
+ 			borderClass: 'border-brand',
+-			backgroundColor: 'var(--color-green-highlight)',
++			backgroundColor: 'var(--color-brand-highlight)',
+ 			highlighted: true,
+ 		}
+ 	}
+@@ -332,7 +332,7 @@ defineExpose({ focus: () => trigger.value?.focus() })
+ 						class="absolute inset-y-0 left-0 grid h-5 place-items-center overflow-hidden rounded-full border border-brand text-xs font-medium leading-4 text-brand tabular-nums"
+ 						:style="{
+ 							width: `${countWidth}px`,
+-							backgroundColor: 'var(--color-green-highlight)',
++							backgroundColor: 'var(--color-brand-highlight)',
+ 						}"
+ 						:initial="false"
+ 						:animate="{ scale: countPulse ? 1.08 : 1 }"
+diff --git a/apps/app-frontend/src/components/ui/download-manager/download-manager-panel.vue b/apps/app-frontend/src/components/ui/download-manager/download-manager-panel.vue
+index ecf2ad5..b9eb9de 100644
+--- a/apps/app-frontend/src/components/ui/download-manager/download-manager-panel.vue
++++ b/apps/app-frontend/src/components/ui/download-manager/download-manager-panel.vue
+@@ -86,7 +86,7 @@ defineExpose({ focus: () => panel.value?.focus() })
+ 			<span
+ 				v-if="activeJobs.length"
+ 				class="flex h-6 min-w-6 items-center justify-center rounded-full border border-brand px-1 text-sm font-semibold leading-[18px] text-brand tabular-nums"
+-				style="background-color: var(--color-green-highlight)"
++				style="background-color: var(--color-brand-highlight)"
+ 			>
+ 				{{ formatNumber(activeJobs.length) }}
+ 			</span>
+diff --git a/apps/app/Info.plist b/apps/app/Info.plist
+index c9e5001..2b56269 100644
+--- a/apps/app/Info.plist
++++ b/apps/app/Info.plist
+@@ -7,11 +7,11 @@
+ 		<array>
+ 			<dict>
+ 				<key>CFBundleURLName</key>
+-				<string>ModrinthApp</string>
++				<string>MacrinthApp</string>
+ 				<key>CFBundleURLSchemes</key>
+ 				<array>
+-					<string>modrinth</string>
+-					<string>modrinthscheme</string>
++					<string>macrinth</string>
++					<string>macrinthscheme</string>
+ 				</array>
+ 			</dict>
+ 		</array>
+diff --git a/apps/app/src/api/oauth_utils/auth_code_reply.rs b/apps/app/src/api/oauth_utils/auth_code_reply.rs
+index c7aca93..94525b6 100644
+--- a/apps/app/src/api/oauth_utils/auth_code_reply.rs
++++ b/apps/app/src/api/oauth_utils/auth_code_reply.rs
+@@ -133,7 +133,9 @@ pub fn submit_deeplink(code: String, nonce: &str) -> bool {
+ 
+ pub fn parse_auth_deeplink(command: &str) -> Option<(String, String)> {
+     let url = Url::parse(command.trim()).ok()?;
+-    if url.scheme() != "modrinth" || url.host_str() != Some("auth") {
++    if !matches!(url.scheme(), "modrinth" | "macrinth")
++        || url.host_str() != Some("auth")
++    {
+         return None;
+     }
+ 
+diff --git a/apps/app/src/api/shortcuts/mod.rs b/apps/app/src/api/shortcuts/mod.rs
+index 1a5b0ed..b510055 100644
+--- a/apps/app/src/api/shortcuts/mod.rs
++++ b/apps/app/src/api/shortcuts/mod.rs
+@@ -61,7 +61,7 @@ fn instance_launch_url(
+     server: Option<String>,
+     singleplayer_world: Option<String>,
+ ) -> Url {
+-    let mut launch_url = Url::parse("modrinth://launch/instance")
++    let mut launch_url = Url::parse("macrinth://launch/instance")
+         .expect("static launch URL should parse");
+ 
+     launch_url
+diff --git a/apps/app/tauri.conf.json b/apps/app/tauri.conf.json
+index 1f1b670..f810147 100644
+--- a/apps/app/tauri.conf.json
++++ b/apps/app/tauri.conf.json
+@@ -56,14 +56,14 @@
+ 			}
+ 		]
+ 	},
+-	"productName": "Modrinth App",
+-	"version": "../app-frontend/package.json",
+-	"mainBinaryName": "Modrinth App",
+-	"identifier": "ModrinthApp",
++	"productName": "Macrinth",
++	"version": "0.1.0",
++	"mainBinaryName": "Macrinth",
++	"identifier": "MacrinthApp",
+ 	"plugins": {
+ 		"deep-link": {
+ 			"desktop": {
+-				"schemes": ["modrinth"]
++				"schemes": ["macrinth"]
+ 			},
+ 			"mobile": []
+ 		}
+@@ -78,7 +78,7 @@
+ 				"fullscreen": false,
+ 				"height": 800,
+ 				"resizable": true,
+-				"title": "Modrinth App",
++				"title": "Macrinth",
+ 				"label": "main",
+ 				"width": 1280,
+ 				"minHeight": 700,
+diff --git a/apps/app/tauri.macos.conf.json b/apps/app/tauri.macos.conf.json
+index 7ab0afc..4636259 100644
+--- a/apps/app/tauri.macos.conf.json
++++ b/apps/app/tauri.macos.conf.json
+@@ -7,7 +7,7 @@
+ 				"fullscreen": false,
+ 				"height": 800,
+ 				"resizable": true,
+-				"title": "Modrinth App",
++				"title": "Macrinth",
+ 				"width": 1280,
+ 				"minHeight": 700,
+ 				"minWidth": 1100,
+diff --git a/packages/app-lib/src/api/handler.rs b/packages/app-lib/src/api/handler.rs
+index a8522f1..9145242 100644
+--- a/packages/app-lib/src/api/handler.rs
++++ b/packages/app-lib/src/api/handler.rs
+@@ -131,7 +131,10 @@ pub async fn parse_command(
+ 
+     // modrinth://some-command
+     // This occurs when following a web redirect link
+-    if let Some(sublink) = command_string.strip_prefix("modrinth://") {
++    if let Some(sublink) = command_string
++        .strip_prefix("macrinth://")
++        .or_else(|| command_string.strip_prefix("modrinth://"))
++    {
+         Ok(handle_url(sublink).await?)
+     } else {
+         // We assume anything else is a filepath to an .mrpack file
+diff --git a/packages/app-lib/src/launcher/macrinth_vulkan_legacy.rs b/packages/app-lib/src/launcher/macrinth_vulkan_legacy.rs
+new file mode 100644
+index 0000000..ca3254f
+--- /dev/null
++++ b/packages/app-lib/src/launcher/macrinth_vulkan_legacy.rs
+@@ -0,0 +1,298 @@
++//! Macrinth's automatic Vulkan Legacy integration for Haswell Intel Macs.
++//! The pinned third-party MoltenVK binary is copied to the launcher-owned
++//! libraries cache; no system frameworks, options.txt or instance mods are edited.
++//! The sandbox's existing library-directory read grant is sufficient.
++
++use std::{io, path::Path};
++
++const PROPERTY: &str = "-Dorg.lwjgl.vulkan.libname=";
++const OPT_OUT: &str = "-Dmacrinth.vulkanLegacy=false";
++const VERSIONED_NAME: &str = "v1.4.2-rc1-oclp1-a8f31d3a";
++#[cfg(any(test, all(target_os = "macos", target_arch = "x86_64")))]
++const LIBRARY: &[u8] = include_bytes!("vulkan-legacy/libMoltenVK.dylib");
++
++/// Support released Vulkan-era versions we can identify, not snapshots or
++/// untested major release lines. 26.4 has been physically tested in vanilla.
++#[cfg(any(test, all(target_os = "macos", target_arch = "x86_64")))]
++fn supported_release(version: &str) -> bool {
++    let parts: Vec<_> = version.split('.').collect();
++    if !(parts.len() == 2 || parts.len() == 3)
++        || parts.iter().any(|part| {
++            part.is_empty()
++                || !part.bytes().all(|b| b.is_ascii_digit())
++                || (part.len() > 1 && part.starts_with('0'))
++        })
++    {
++        return false;
++    }
++    parts[0] == "26"
++        && matches!(parts[1], "2" | "3" | "4")
++        && (parts.len() == 2 || parts[2].parse::<u32>().is_ok())
++}
++
++#[cfg(any(test, all(target_os = "macos", target_arch = "x86_64")))]
++fn eligible(
++    version: &str,
++    java_arch: &str,
++    args: &[String],
++    gpu_description: &str,
++) -> bool {
++    supported_release(version)
++        && matches!(java_arch, "x86_64" | "amd64" | "x64")
++        && gpu_description.contains("AppleIntelHD5000Graphics")
++        && gpu_description.contains("IntelAccelerator")
++        && !args.iter().any(|arg| {
++            arg.starts_with(PROPERTY)
++                || arg == "-Dorg.lwjgl.vulkan.libname"
++                || arg.eq_ignore_ascii_case(OPT_OUT)
++        })
++}
++
++#[cfg(any(test, all(target_os = "macos", target_arch = "x86_64")))]
++fn install_library(cache: &Path) -> io::Result<std::path::PathBuf> {
++    use std::{fs, io::Write};
++    let dir = cache
++        .join("macrinth")
++        .join("vulkan-legacy")
++        .join(VERSIONED_NAME);
++    fs::create_dir_all(&dir)?;
++    let target = dir.join("libMoltenVK.dylib");
++    match fs::symlink_metadata(&target) {
++        Ok(meta) => {
++            if !meta.file_type().is_file()
++                || meta.file_type().is_symlink()
++                || fs::read(&target)? != LIBRARY
++            {
++                return Err(io::Error::new(
++                    io::ErrorKind::InvalidData,
++                    "Vulkan Legacy cache differs from pinned binary; remove only the versioned Vulkan Legacy cache and retry",
++                ));
++            }
++        }
++        Err(error) if error.kind() == io::ErrorKind::NotFound => {
++            // Complete the file before exposing it under the final name.
++            // A hard link is atomic and refuses to replace an existing target.
++            let tmp = dir.join(format!(
++                ".libMoltenVK-{}-{}.tmp",
++                std::process::id(),
++                std::time::SystemTime::now()
++                    .duration_since(std::time::UNIX_EPOCH)
++                    .unwrap_or_default()
++                    .as_nanos()
++            ));
++            let mut file = fs::OpenOptions::new()
++                .create_new(true)
++                .write(true)
++                .open(&tmp)?;
++            let result = (|| {
++                file.write_all(LIBRARY)?;
++                file.sync_all()?;
++                match fs::hard_link(&tmp, &target) {
++                    Ok(()) => Ok(()),
++                    Err(error)
++                        if error.kind() == io::ErrorKind::AlreadyExists =>
++                    {
++                        Ok(())
++                    }
++                    Err(error) => Err(error),
++                }
++            })();
++            drop(file);
++            let _ = fs::remove_file(&tmp);
++            result?;
++            let metadata = fs::symlink_metadata(&target)?;
++            if !metadata.file_type().is_file()
++                || metadata.file_type().is_symlink()
++                || fs::read(&target)? != LIBRARY
++            {
++                return Err(io::Error::new(
++                    io::ErrorKind::InvalidData,
++                    "Vulkan Legacy cache validation failed",
++                ));
++            }
++        }
++        Err(error) => return Err(error),
++    }
++    fs::canonicalize(target)
++}
++
++/// The user enabled Macrinth legacy mode by choosing an eligible profile.
++/// Select Vulkan for this run only, rather than rewriting the user's options.txt.
++/// An existing explicit backend override is respected.
++pub(super) fn select_vulkan_for_launch(args: &mut Vec<String>) {
++    if !args.iter().any(|arg| {
++        arg == "--graphicsBackend" || arg.starts_with("--graphicsBackend=")
++    }) {
++        args.extend(["--graphicsBackend".to_owned(), "vulkan".to_owned()]);
++    }
++}
++
++/// Returns one additional JVM argument, or None without changing the user settings.
++/// A profile can opt out with -Dmacrinth.vulkanLegacy=false.
++/// Existing explicit Vulkan library overrides are never replaced.
++pub(super) fn prepare(
++    version: &str,
++    java_arch: &str,
++    args: &[String],
++    libraries_dir: &Path,
++) -> io::Result<Option<String>> {
++    #[cfg(all(target_os = "macos", target_arch = "x86_64"))]
++    {
++        if !supported_release(version)
++            || args.iter().any(|arg| {
++                arg.starts_with(PROPERTY) || arg.eq_ignore_ascii_case(OPT_OUT)
++            })
++            || std::env::var("MACRINTH_VULKAN_LEGACY").as_deref() == Ok("0")
++        {
++            return Ok(None);
++        }
++        let gpu = std::process::Command::new("/usr/sbin/ioreg")
++            .args(["-r", "-c", "IOAccelerator", "-d", "1"])
++            .output()?;
++        if !gpu.status.success() {
++            return Ok(None);
++        }
++        if !eligible(
++            version,
++            java_arch,
++            args,
++            &String::from_utf8_lossy(&gpu.stdout),
++        ) {
++            return Ok(None);
++        }
++        let path = install_library(libraries_dir)?;
++        let path = path.to_str().ok_or_else(|| {
++            io::Error::new(
++                io::ErrorKind::InvalidData,
++                "Vulkan Legacy library path is not UTF-8",
++            )
++        })?;
++        // A single argv element, even when the path contains spaces.
++        Ok(Some(format!("{PROPERTY}{path}")))
++    }
++    #[cfg(not(all(target_os = "macos", target_arch = "x86_64")))]
++    {
++        let _ = (
++            version,
++            java_arch,
++            args,
++            libraries_dir,
++            PROPERTY,
++            OPT_OUT,
++            VERSIONED_NAME,
++        );
++        Ok(None)
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    const GPU: &str = "IntelAccelerator AppleIntelHD5000Graphics AppleIntelHD5000GraphicsMTLDriver";
++    #[test]
++    fn released_versions() {
++        for version in ["26.2", "26.3", "26.4", "26.4.1"] {
++            assert!(supported_release(version), "{version}");
++        }
++        for version in [
++            "1.21.1",
++            "26.1",
++            "27.0",
++            "26.5",
++            "26.4-rc-1",
++            "26.4-snapshot-1",
++            "26.04",
++            "26.4.",
++            "26.4.1.1",
++            "",
++        ] {
++            assert!(!supported_release(version), "{version}");
++        }
++    }
++    #[test]
++    fn only_detected_haswell_with_intel_java() {
++        assert!(eligible("26.4", "x86_64", &[], GPU));
++        assert!(eligible("26.4", "amd64", &[], GPU));
++        assert!(!eligible("26.4", "aarch64", &[], GPU));
++        assert!(!eligible("26.4", "x86_64", &[], "AppleIntelKBLGraphics"));
++        assert!(!eligible("26.4", "x86_64", &[], "IntelAccelerator"));
++    }
++    #[test]
++    fn preserve_explicit_overrides() {
++        assert!(eligible("26.4", "x86_64", &["-XX:+UseG1GC".into()], GPU));
++        assert!(!eligible(
++            "26.4",
++            "x86_64",
++            &["-Dorg.lwjgl.vulkan.libname=/custom/lib.dylib".into()],
++            GPU
++        ));
++        assert!(!eligible("26.4", "x86_64", &[OPT_OUT.into()], GPU));
++    }
++    #[test]
++    fn backend_is_scoped_and_idempotent() {
++        let mut args = vec!["--username".into(), "Player".into()];
++        select_vulkan_for_launch(&mut args);
++        select_vulkan_for_launch(&mut args);
++        assert_eq!(
++            args,
++            ["--username", "Player", "--graphicsBackend", "vulkan"]
++        );
++        let mut explicit = vec!["--graphicsBackend".into(), "opengl".into()];
++        select_vulkan_for_launch(&mut explicit);
++        assert_eq!(explicit, ["--graphicsBackend", "opengl"]);
++    }
++    #[test]
++    fn immutable_cache_and_idempotent_install() {
++        use std::{
++            fs,
++            time::{SystemTime, UNIX_EPOCH},
++        };
++        let base = std::env::temp_dir().join(format!(
++            "macrinth-test-{}-{}",
++            std::process::id(),
++            SystemTime::now()
++                .duration_since(UNIX_EPOCH)
++                .unwrap()
++                .as_nanos()
++        ));
++        let p = install_library(&base).unwrap();
++        assert_eq!(fs::read(&p).unwrap(), LIBRARY);
++        assert_eq!(install_library(&base).unwrap(), p);
++        fs::write(&p, b"tampered").unwrap();
++        assert!(install_library(&base).is_err());
++        assert_eq!(fs::read(&p).unwrap(), b"tampered");
++        fs::remove_dir_all(&base).unwrap();
++    }
++    #[test]
++    #[cfg(unix)]
++    fn reject_symlink() {
++        use std::{
++            fs,
++            os::unix::fs::symlink,
++            time::{SystemTime, UNIX_EPOCH},
++        };
++        let base = std::env::temp_dir().join(format!(
++            "macrinth-symlink-{}-{}",
++            std::process::id(),
++            SystemTime::now()
++                .duration_since(UNIX_EPOCH)
++                .unwrap()
++                .as_nanos()
++        ));
++        let p = install_library(&base).unwrap();
++        let other = base.join("other");
++        fs::rename(&p, &other).unwrap();
++        symlink(&other, &p).unwrap();
++        assert!(install_library(&base).is_err());
++        fs::remove_dir_all(&base).unwrap();
++    }
++    #[test]
++    #[cfg(not(all(target_os = "macos", target_arch = "x86_64")))]
++    fn non_mac_platform_noop() {
++        assert_eq!(
++            prepare("26.4", "x86_64", &[], Path::new("/no-such-directory"))
++                .unwrap(),
++            None
++        );
++    }
++}
+diff --git a/packages/app-lib/src/launcher/mod.rs b/packages/app-lib/src/launcher/mod.rs
+index 2539d9b..b91af68 100644
+--- a/packages/app-lib/src/launcher/mod.rs
++++ b/packages/app-lib/src/launcher/mod.rs
+@@ -38,6 +38,7 @@ use tokio::process::Command;
+ mod args;
+ pub(crate) mod hooks;
+ mod library;
++mod macrinth_vulkan_legacy;
+ 
+ mod sandbox;
+ 
+@@ -1242,6 +1243,19 @@ pub async fn launch_minecraft(
+         &java_version.architecture,
+         minecraft_updated,
+     )?);
++    let mut launch_java_args = Vec::from(java_args);
++    let legacy_arg = macrinth_vulkan_legacy::prepare(
++        &content_set.game_version,
++        &java_version.architecture,
++        &launch_java_args,
++        &libraries_dir,
++    )
++    .context("Macrinth: preparing Vulkan Legacy")?;
++    let macrinth_legacy_enabled = legacy_arg.is_some();
++    if let Some(legacy_arg) = legacy_arg {
++        tracing::info!("Macrinth: Vulkan Legacy enabled for this instance");
++        launch_java_args.push(legacy_arg);
++    }
+     let jvm_args = args::get_jvm_arguments(
+         args.get(&d::minecraft::ArgumentType::Jvm)
+             .map(|x| x.as_slice()),
+@@ -1249,7 +1263,7 @@ pub async fn launch_minecraft(
+         &libraries_dir,
+         &version_jar,
+         *memory,
+-        Vec::from(java_args),
++        launch_java_args,
+         &java_version.architecture,
+         java_version.parsed_version,
+         &quick_play_type,
+@@ -1342,7 +1356,7 @@ pub async fn launch_minecraft(
+         sandboxed,
+     );
+ 
+-    let game_args = args::get_minecraft_arguments(
++    let mut game_args = args::get_minecraft_arguments(
+         args.get(&d::minecraft::ArgumentType::Game)
+             .map(|x| x.as_slice()),
+         version_info.minecraft_arguments.as_deref(),
+@@ -1360,6 +1374,10 @@ pub async fn launch_minecraft(
+         quick_play_version,
+     )?;
+ 
++    if macrinth_legacy_enabled {
++        macrinth_vulkan_legacy::select_vulkan_for_launch(&mut game_args);
++    }
++
+     let command = sandbox::prepare_command(
+         sandbox_session,
+         sandbox::CommandInput {
+diff --git a/packages/assets/styles/variables.css b/packages/assets/styles/variables.css
+index 71b765f..60d186f 100644
+--- a/packages/assets/styles/variables.css
++++ b/packages/assets/styles/variables.css
+@@ -120,10 +120,10 @@ html {
+ 	--color-blue-stroke: var(--color-blue-800);
+ 	--color-purple-stroke: var(--color-purple-800);
+ 
+-	--color-brand: var(--color-green);
+-	--color-brand-highlight: var(--color-green-highlight);
+-	--color-brand-shadow: rgba(0, 175, 92, 0.7);
+-	--color-brand-stroke: var(--color-green-stroke);
++	--color-brand: var(--color-blue);
++	--color-brand-highlight: var(--color-blue-highlight);
++	--color-brand-shadow: rgba(31, 104, 192, 0.7);
++	--color-brand-stroke: var(--color-blue-stroke);
+ 
+ 	--shadow-inset-lg: inset 0px -2px 2px hsla(221, 39%, 91%, 0.1);
+ 	--shadow-inset: inset 0px -2px 2px hsla(221, 39%, 91%, 0.05);
+@@ -139,24 +139,24 @@ html {
+ 	--shadow-card: rgba(50, 50, 100, 0.1) 0px 1px 3px 0px, rgba(50, 50, 100, 0.2) 0px 1px 2px 0px;
+ 	--brand-gradient-bg: linear-gradient(
+ 		0deg,
+-		rgba(68, 182, 138, 0.175) 0%,
+-		rgba(58, 250, 112, 0.125) 100%
++		rgba(68, 145, 224, 0.175) 0%,
++		rgba(58, 149, 250, 0.125) 100%
+ 	);
+ 	--brand-gradient-strong-bg: linear-gradient(
+ 		270deg,
+-		rgba(68, 182, 138, 0.175) 0%,
+-		rgba(36, 225, 91, 0.12) 100%
++		rgba(68, 145, 224, 0.175) 0%,
++		rgba(36, 125, 225, 0.12) 100%
+ 	);
+ 	--brand-gradient-button: rgba(255, 255, 255, 0.5);
+-	--brand-gradient-border: rgba(32, 64, 32, 0.15);
+-	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(213, 235, 224, 0), #d0ece0 70%);
++	--brand-gradient-border: rgba(32, 48, 96, 0.15);
++	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(213, 229, 248, 0), #d0e3fa 70%);
+ 	--color-button-bg-selected: var(--color-brand);
+ 	--color-button-text-selected: var(--color-accent-contrast);
+ 	--color-gradient-button-bg: linear-gradient(180deg, #f8f9fa 0%, #dce0e6 100%);
+-	--loading-bar-gradient: linear-gradient(to right, var(--color-brand) 0%, #00af5c 100%);
+-	--splash-tint-top: rgba(185, 255, 207, 0.465);
++	--loading-bar-gradient: linear-gradient(to right, var(--color-brand) 0%, #1f68c0 100%);
++	--splash-tint-top: rgba(185, 216, 255, 0.465);
+ 	--splash-tint-bottom: rgba(183, 226, 255, 0.563);
+-	--splash-overlay: rgba(181, 255, 213, 0.315);
++	--splash-overlay: rgba(181, 213, 255, 0.315);
+ 	--splash-cube-opacity: 0.4;
+ 	--splash-cube-blend: multiply;
+ 	--color-platform-fabric: #8a7b71;
+@@ -203,7 +203,7 @@ html {
+ 	--color-link-hover: var(--color-blue) !important;
+ 	--color-link-active: var(--color-blue) !important;
+ 	--shadow-button: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.15);
+-	--color-focus-ring: #ea80ff;
++	--color-focus-ring: var(--color-brand);
+ }
+ 
+ .dark-mode,
+@@ -329,10 +329,10 @@ html {
+ 	--color-blue-stroke: #335a8e;
+ 	--color-purple-stroke: #6e518d;
+ 
+-	--color-brand: var(--color-green);
+-	--color-brand-highlight: rgba(27, 217, 106, 0.25);
+-	--color-brand-shadow: rgba(27, 217, 106, 0.7);
+-	--color-brand-stroke: var(--color-green-stroke);
++	--color-brand: var(--color-blue);
++	--color-brand-highlight: var(--color-blue-highlight);
++	--color-brand-shadow: rgba(79, 156, 255, 0.7);
++	--color-brand-stroke: var(--color-blue-stroke);
+ 
+ 	--shadow-inset-lg: inset 0px -2px 2px hsla(221, 39%, 11%, 0.1);
+ 	--shadow-inset: inset 0px -2px 2px hsla(221, 39%, 11%, 0.05);
+@@ -343,16 +343,16 @@ html {
+ 		hsla(0, 0%, 0%, 0) 0px 0px 0px 0px, hsla(0, 0%, 0%, 0) 0px 0px 0px 0px,
+ 		hsla(0, 0%, 0%, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+ 	--shadow-card: rgba(0, 0, 0, 0.25) 0px 2px 4px 0px;
+-	--brand-gradient-bg: linear-gradient(0deg, rgba(14, 35, 19, 0.2) 0%, rgba(55, 137, 73, 0.1) 100%);
+-	--brand-gradient-strong-bg: linear-gradient(270deg, #09110d 10%, #131f17 100%);
++	--brand-gradient-bg: linear-gradient(0deg, rgba(14, 26, 48, 0.2) 0%, rgba(55, 107, 197, 0.1) 100%);
++	--brand-gradient-strong-bg: linear-gradient(270deg, #09111e 10%, #131f32 100%);
+ 	--brand-gradient-button: rgba(255, 255, 255, 0.08);
+-	--brand-gradient-border: rgba(155, 255, 160, 0.08);
+-	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(24, 30, 31, 0), #171d1e 80%);
++	--brand-gradient-border: rgba(155, 205, 255, 0.08);
++	--brand-gradient-fade-out-color: linear-gradient(to bottom, rgba(24, 30, 41, 0), #171d2e 80%);
+ 	--color-button-bg-selected: var(--color-brand-highlight);
+ 	--color-button-text-selected: var(--color-brand);
+ 	--color-gradient-button-bg: linear-gradient(180deg, #3a3d47 0%, #33363d 100%);
+-	--loading-bar-gradient: linear-gradient(to right, var(--color-brand) 0%, #1ffa9a 100%);
+-	--splash-tint-top: rgba(66, 131, 92, 0.275);
++	--loading-bar-gradient: linear-gradient(to right, var(--color-brand) 0%, #6cc8ff 100%);
++	--splash-tint-top: rgba(66, 112, 181, 0.275);
+ 	--splash-tint-bottom: rgba(17, 35, 43, 0.5);
+ 	--splash-overlay: rgba(22, 24, 28, 0.64);
+ 	--splash-cube-opacity: 0.8;
+@@ -389,13 +389,13 @@ html {
+ 	--color-ad: #0d1828;
+ 	--brand-gradient-bg: linear-gradient(
+ 		0deg,
+-		rgba(22, 66, 51, 0.15) 0%,
+-		rgba(55, 137, 73, 0.1) 100%
++		rgba(22, 46, 86, 0.15) 0%,
++		rgba(55, 107, 197, 0.1) 100%
+ 	);
+ 	--brand-gradient-strong-bg: linear-gradient(
+ 		270deg,
+-		rgba(9, 18, 14, 0.6) 10%,
+-		rgba(19, 31, 23, 0.5) 100%
++		rgba(9, 14, 28, 0.6) 10%,
++		rgba(19, 28, 43, 0.5) 100%
+ 	);
+ 	--color-gradient-button-bg: linear-gradient(180deg, #1b1b20 0%, #25262b 100%);
+ 	--color-avatar-outline: rgb(255 255 255 / 5%);
+@@ -416,9 +416,10 @@ html {
+ 	--color-text-primary: #e6e2d1;
+ 	--color-text-default: #c3c4b3;
+ 	--color-text-tertiary: #9b9e98;
+-	--color-brand: #4d9227;
+-	--color-brand-highlight: #25421e;
+-	--color-accent-contrast: #ffffff;
++	--color-brand: #6aa9ff;
++	--color-brand-highlight: #213b61;
++	--color-brand-shadow: rgba(106, 169, 255, 0.7);
++	--color-accent-contrast: #000000;
+ 	--color-ad: var(--color-brand-highlight);
+ 	--color-ad-raised: var(--color-brand);
+ 	--color-ad-contrast: black;
+diff --git a/packages/ui/src/components/base/tabs/TabFrame.vue b/packages/ui/src/components/base/tabs/TabFrame.vue
+index 295b36a..b3167dc 100644
+--- a/packages/ui/src/components/base/tabs/TabFrame.vue
++++ b/packages/ui/src/components/base/tabs/TabFrame.vue
+@@ -208,7 +208,7 @@ watch(
+ }
+ 
+ :is(.light-mode, .light) .tab-frame .tab-frame-active {
+-	background-color: #d1f7e1;
++	background-color: color-mix(in srgb, var(--tab-frame-color) 25%, var(--surface-3));
+ }
+ 
+ .tab-frame[data-color='neutral'] .tab-frame-active {
