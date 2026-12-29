@@ -10,13 +10,13 @@ experimentellen Vulkan-Legacy-Kompatibilitätsbibliothek.
 
 | Version | Schwerpunkt | Status |
 | --- | --- | --- |
-| 0.1.0 Cobalt | Basis-Fork, automatische Vulkan-Legacy-Unterstützung, blaue Oberfläche | BuildKit; Intel-Build läuft |
+| 0.1.0 Cobalt | Basis-Fork, automatische Vulkan-Legacy-Unterstützung, blaue Oberfläche | Intel-Build erfolgreich |
 | 0.2.0 Sapphire | Vulkan-Schalter, lokaler Ein-Klick-Bauassistent, Intel-Build-Workflow | Intel-Build erfolgreich |
 | 0.3.0 Navy | Navy-Design, beschriftete Navigation, Suche und Vulkan-Karte | Intel-Build erfolgreich |
 
-**Native Intel-Mac-Entwicklerbuilds:** Navy und Sapphire wurden auf einem echten macOS-x86_64-Runner erfolgreich gebaut. ZIP-Prüfsummen, Bundle-Metadaten und Mach-O-Architektur wurden geprüft. Die Programme sind nicht notarisiert; der Spielstart auf echter Zielhardware ist noch zu testen. Die BuildKits enthalten die gepinnten Quellcode-Patches und Build-Skripte, keine Minecraft-Spieldateien.
+**Native Intel-Mac-Entwicklerbuilds:** Cobalt, Sapphire und Navy wurden auf einem echten macOS-x86_64-Runner erfolgreich gebaut. ZIP-Prüfsummen, Bundle-Metadaten und Mach-O-Architektur wurden geprüft. Die Programme sind nicht notarisiert; der Spielstart auf echter Zielhardware ist noch zu testen. Die BuildKits enthalten die gepinnten Quellcode-Patches und Build-Skripte, keine Minecraft-Spieldateien.
 
-Die fertigen Testbuilds sind vorläufig als [GitHub-Actions-Artefakte](https://github.com/conzelmannfinnluca-boop/Macrinth/actions/runs/52386697995) verfügbar (GitHub-Anmeldung erforderlich, befristet). Cobalt wird gebaut.
+Die fertigen Testbuilds sind vorläufig als [GitHub-Actions-Artefakte](https://github.com/conzelmannfinnluca-boop/Macrinth/actions/runs/52386697995) verfügbar (GitHub-Anmeldung erforderlich, befristet). Alle drei Builds sind erfolgreich abgeschlossen.
 
 Die eigentliche Vulkan-Legacy-Bibliothek wurde separat auf Intel HD 4600 mit
 Minecraft 26.4 getestet. Die automatische Launcher-Integration benötigt
